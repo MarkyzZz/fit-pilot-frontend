@@ -1,0 +1,42 @@
+<mat-card class="cardWithShadow">
+    <div class="p-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+            <h1 class="text-xl font-semibold mb-1">Exercises</h1>
+            <p class="text-sm text-muted" aria-live="polite">{{ resultCount() }} of {{ totalCount() }} exercises</p>
+        </div>
+        <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-full md:w-80">
+            <mat-label>Search exercises</mat-label>
+            <i-tabler matPrefix name="search" class="size-4! flex! me-2" aria-hidden="true"></i-tabler>
+            <input matInput type="search" autocomplete="off" placeholder="Name or equipment" [formControl]="searchControl()" />
+        </mat-form-field>
+    </div>
+
+    <mat-card-content class="border-t border-border p-6">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <mat-chip-listbox
+                aria-label="Filter by muscle group"
+                [value]="muscleGroup()"
+                (change)="onMuscleGroupChange($event)"
+            >
+                @for (option of muscleGroupOptions; track option.value) {
+                    <mat-chip-option [value]="option.value">{{ option.label }}</mat-chip-option>
+                }
+            </mat-chip-listbox>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="w-48">
+                    <mat-label>Difficulty</mat-label>
+                    <mat-select [value]="difficulty()" (selectionChange)="onDifficultyChange($event)">
+                        @for (option of difficultyOptions; track option.value) {
+                            <mat-option [value]="option.value">{{ option.label }}</mat-option>
+                        }
+                    </mat-select>
+                </mat-form-field>
+
+                @if (hasActiveFilters()) {
+                    <button mat-stroked-button type="button" (click)="resetFilters.emit()">Reset filters</button>
+                }
+            </div>
+        </div>
+    </mat-card-content>
+</mat-card>
