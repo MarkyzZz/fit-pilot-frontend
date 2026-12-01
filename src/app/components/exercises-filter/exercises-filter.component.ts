@@ -2,13 +2,13 @@ import { Component, input, model, output } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { MatSelectChange } from '@angular/material/select';
-import { TablerIconsModule } from 'angular-tabler-icons';
+import { TablerIconComponent } from 'angular-tabler-icons';
 import { MaterialModule } from '../../material.module';
 import { ExerciseLevel, FilterOption } from '../../types';
 
 @Component({
     selector: 'fp-exercises-filter',
-    imports: [MaterialModule, MatChipsModule, ReactiveFormsModule, TablerIconsModule],
+    imports: [MaterialModule, MatChipsModule, ReactiveFormsModule, TablerIconComponent],
     templateUrl: './exercises-filter.component.html',
     styleUrl: './exercises-filter.component.scss',
 })

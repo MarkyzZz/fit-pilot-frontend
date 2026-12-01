@@ -1,11 +1,11 @@
 import { Component, input, output } from '@angular/core';
-import { TablerIconsModule } from 'angular-tabler-icons';
+import { TablerIconComponent } from 'angular-tabler-icons';
 import { MaterialModule } from '../../material.module';
 import { ExerciseLevel, ExerciseResponse } from '../../types';
 
 @Component({
     selector: 'fp-exercise-list',
-    imports: [MaterialModule, TablerIconsModule],
+    imports: [MaterialModule, TablerIconComponent],
     templateUrl: './exercise-list.component.html',
     styleUrl: './exercise-list.component.scss',
 })
