@@ -1,0 +1,56 @@
+<section aria-label="Exercise list">
+    @if (isLoading()) {
+        <p role="status" class="py-12 text-center text-sm text-muted">Loading exercises…</p>
+    } @else if (hasError()) {
+        <mat-card class="cardWithShadow">
+            <mat-card-content class="flex flex-col items-center gap-3 py-12 text-center">
+                <h2 class="text-base font-semibold">Couldn't load exercises</h2>
+                <p class="text-sm text-muted">Please check your connection and try again.</p>
+                <button mat-flat-button type="button" class="mt-2" (click)="retry.emit()">Try again</button>
+            </mat-card-content>
+        </mat-card>
+    } @else if (exercises().length > 0) {
+        <div class="grid grid-cols-12 gap-6">
+            @for (exercise of exercises(); track exercise.id) {
+                <div class="col-span-12 sm:col-span-6 xl:col-span-4 2xl:col-span-3">
+                    <mat-card class="cardWithShadow h-full">
+                        <mat-card-content class="h-full flex flex-col gap-4">
+                            <div class="flex items-start justify-between gap-3">
+                                <div>
+                                    <h2 class="text-base font-semibold">{{ exercise.name }}</h2>
+                                    <p class="text-sm text-muted capitalize">{{ exercise.primaryMuscles.join(', ') }}</p>
+                                </div>
+                                <span
+                                    class="shrink-0 rounded-full px-3 py-1 text-xs font-medium capitalize"
+                                    [class]="difficultyClasses[exercise.level]"
+                                >
+                                    {{ exercise.level }}
+                                </span>
+                            </div>
+
+                            @if (exercise.instructions.length > 0) {
+                                <p class="text-sm line-clamp-3">{{ exercise.instructions[0] }}</p>
+                            }
+
+                            @if (exercise.equipment) {
+                                <div class="mt-auto flex items-center gap-2 border-t border-border pt-3 text-xs text-muted">
+                                    <i-tabler name="tool" class="size-4! flex!" aria-hidden="true"></i-tabler>
+                                    <span class="capitalize">{{ exercise.equipment }}</span>
+                                </div>
+                            }
+                        </mat-card-content>
+                    </mat-card>
+                </div>
+            }
+        </div>
+    } @else {
+        <mat-card class="cardWithShadow">
+            <mat-card-content class="flex flex-col items-center gap-3 py-12 text-center">
+                <i-tabler name="search-off" class="size-10! flex! text-muted" aria-hidden="true"></i-tabler>
+                <h2 class="text-base font-semibold">No exercises found</h2>
+                <p class="text-sm text-muted">Try a different search term or clear the filters.</p>
+                <button mat-flat-button type="button" class="mt-2" (click)="clearFilters.emit()">Clear filters</button>
+            </mat-card-content>
+        </mat-card>
+    }
+</section>

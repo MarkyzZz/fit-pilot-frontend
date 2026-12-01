@@ -25,6 +25,11 @@ export const routes: Routes = [
                     import('./pages/ui-components/ui-components.routes').then((m) => m.UiComponentsRoutes),
             },
             {
+                path: 'exercises',
+                loadComponent: () =>
+                    import('./pages/exercises/exercises.component').then((m) => m.ExercisesComponent),
+            },
+            {
                 path: 'extra',
                 loadChildren: () => import('./pages/extra/extra.routes').then((m) => m.ExtraRoutes),
             },

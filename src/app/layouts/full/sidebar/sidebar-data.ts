@@ -54,6 +54,15 @@ export const navItems: NavItem[] = [
     },
 
     {
+        navCap: 'Training',
+    },
+    {
+        displayName: 'Exercises',
+        iconName: 'solar:dumbbell-large-line-duotone',
+        route: '/exercises',
+    },
+
+    {
         navCap: 'Extra',
     },
     {

@@ -1,0 +1,19 @@
+<div class="flex flex-col gap-6">
+    <fp-exercises-filter
+        [resultCount]="filteredExercises().length"
+        [totalCount]="exercises().length"
+        [searchControl]="searchControl"
+        [(muscleGroup)]="selectedMuscleGroup"
+        [(difficulty)]="selectedDifficulty"
+        [hasActiveFilters]="hasActiveFilters()"
+        (resetFilters)="resetFilters()"
+    />
+
+    <fp-exercise-list
+        [exercises]="filteredExercises()"
+        [isLoading]="exercisesResource.isLoading()"
+        [hasError]="hasLoadError()"
+        (retry)="exercisesResource.reload()"
+        (clearFilters)="resetFilters()"
+    />
+</div>
