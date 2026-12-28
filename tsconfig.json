@@ -5,7 +5,8 @@
     "compilerOptions": {
         "paths": {
             "src/*": ["./src/*"],
-            "@environments/*": ["./src/environments/*"]
+            "@environments/*": ["./src/environments/*"],
+            "@app/*": ["./src/app/*"]
         },
         "strict": true,
         "noImplicitOverride": true,
