@@ -6,7 +6,6 @@ export type MuscleGroup =
     | 'triceps'
     | 'forearms'
     | 'abs'
-    | 'obliques'
     | 'quads'
     | 'hamstrings'
     | 'glutes'

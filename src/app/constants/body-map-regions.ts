@@ -32,11 +32,6 @@ export const BODY_MAP_REGIONS: BodyMapRegion[] = [
     { muscle: 'biceps', view: 'front', paths: [ellipsePath(53, 118, 8, 22), ellipsePath(147, 118, 8, 22)] },
     { muscle: 'forearms', view: 'front', paths: [ellipsePath(44, 174, 7, 24), ellipsePath(156, 174, 7, 24)] },
     { muscle: 'abs', view: 'front', paths: [roundedRectPath(87, 112, 26, 58, 7)] },
-    {
-        muscle: 'obliques',
-        view: 'front',
-        paths: [roundedRectPath(71, 114, 13, 48, 6), roundedRectPath(116, 114, 13, 48, 6)],
-    },
     { muscle: 'quads', view: 'front', paths: [ellipsePath(82, 248, 13, 40), ellipsePath(118, 248, 13, 40)] },
     { muscle: 'calves', view: 'front', paths: [ellipsePath(82, 330, 9, 30), ellipsePath(118, 330, 9, 30)] },
 

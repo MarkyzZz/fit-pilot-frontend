@@ -8,7 +8,6 @@ export const MUSCLE_GROUP_LABELS: Record<MuscleGroup, string> = {
     triceps: 'Triceps',
     forearms: 'Forearms',
     abs: 'Abs',
-    obliques: 'Obliques',
     quads: 'Quads',
     hamstrings: 'Hamstrings',
     glutes: 'Glutes',
