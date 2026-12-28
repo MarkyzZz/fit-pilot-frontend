@@ -1,28 +1,38 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
+import { computed, inject, Injectable, linkedSignal, signal } from '@angular/core';
+import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { DUMMY_WORKOUT_EXERCISES, MUSCLE_GROUP_LABELS, TRAINING_GOAL_PRESETS } from '@app/constants';
+import { finalize } from 'rxjs';
+import { MUSCLE_GROUP_LABELS, TRAINING_GOAL_PRESETS } from '@app/constants';
 import {
     ExerciseResponse,
     MuscleGroup,
-    RecommendedExercise,
+    RecommendedExerciseResponse,
     TrainingGoal,
+    ValidationErrorResponse,
     WorkoutExercise,
     WorkoutExerciseChanges,
 } from '@app/types';
+import { WorkoutService } from './workout.service';
 
 const SECONDS_PER_REP = 3;
+const DEFAULT_GOAL: TrainingGoal = 'muscle';
+export const RECOMMENDATIONS_PAGE_SIZE = 12;
 
 /** Holds the state of a workout while it is being built. Provided per page, not as a singleton. */
 @Injectable()
 export class WorkoutBuilderService {
     private readonly snackBar = inject(MatSnackBar);
-    private readonly exercises = signal<ExerciseResponse[]>(DUMMY_WORKOUT_EXERCISES);
+    private readonly workoutService = inject(WorkoutService);
 
     public readonly selectedMuscles = signal<MuscleGroup[]>([]);
-    public readonly goal = signal<TrainingGoal>('muscle');
+    public readonly goal = signal<TrainingGoal>(DEFAULT_GOAL);
     public readonly workoutExercises = signal<WorkoutExercise[]>([]);
+    public readonly isSaving = signal(false);
+
+    /** Zero-based, as MatPaginator counts. Goes back to the first page when the selected muscles change. */
+    public readonly pageIndex = linkedSignal({ source: this.selectedMuscles, computation: () => 0 });
 
     public readonly nameControl = new FormControl('', {
         nonNullable: true,
@@ -30,27 +40,24 @@ export class WorkoutBuilderService {
     });
     private readonly nameStatus = toSignal(this.nameControl.statusChanges, { initialValue: this.nameControl.status });
 
-    public readonly recommendedExercises = computed<RecommendedExercise[]>(() => {
-        const selected = this.selectedMuscles();
+    private readonly recommendationsResource = rxResource({
+        params: () => {
+            const muscles = this.selectedMuscles();
 
-        return this.exercises()
-            .map((exercise) => {
-                const primaryMatches = selected.filter((muscle) => exercise.primaryMuscles.includes(muscle));
-                const secondaryMatches = selected.filter((muscle) => exercise.secondaryMuscles.includes(muscle));
-
-                return {
-                    exercise,
-                    matchedMuscles: [...primaryMatches, ...secondaryMatches],
-                    isPrimaryMatch: primaryMatches.length > 0,
-                };
-            })
-            .filter((recommendation) => recommendation.matchedMuscles.length > 0)
-            .sort(
-                (first, second) =>
-                    Number(second.isPrimaryMatch) - Number(first.isPrimaryMatch) ||
-                    second.matchedMuscles.length - first.matchedMuscles.length,
-            );
+            return muscles.length > 0 ? { muscles, page: this.pageIndex() + 1 } : undefined;
+        },
+        stream: ({ params }) =>
+            this.workoutService.getRecommendations(params.muscles, params.page, RECOMMENDATIONS_PAGE_SIZE),
     });
+
+    public readonly recommendedExercises = computed<RecommendedExerciseResponse[]>(() =>
+        this.recommendationsResource.hasValue() ? (this.recommendationsResource.value().data ?? []) : [],
+    );
+    public readonly recommendationsTotal = computed(() =>
+        this.recommendationsResource.hasValue() ? this.recommendationsResource.value().meta.total : 0,
+    );
+    public readonly isLoadingRecommendations = this.recommendationsResource.isLoading;
+    public readonly hasRecommendationsError = computed(() => this.recommendationsResource.error() !== undefined);
 
     public readonly addedExerciseIds = computed(
         () => new Set(this.workoutExercises().map((workoutExercise) => workoutExercise.exercise.id)),
@@ -80,6 +87,14 @@ export class WorkoutBuilderService {
 
     public clearMuscles(): void {
         this.selectedMuscles.set([]);
+    }
+
+    public setPage(pageIndex: number): void {
+        this.pageIndex.set(pageIndex);
+    }
+
+    public reloadRecommendations(): void {
+        this.recommendationsResource.reload();
     }
 
     /** Applies the goal's sets, reps and rest to every exercise and to exercises added later. */
@@ -155,13 +170,55 @@ export class WorkoutBuilderService {
         return MUSCLE_GROUP_LABELS[muscle];
     }
 
-    public save(): void {
-        if (!this.canSave()) {
+    /** Sends the workout to the API. Calls onSaved after the builder has been reset. */
+    public save(onSaved: () => void): void {
+        if (!this.canSave() || this.isSaving()) {
             this.nameControl.markAsTouched();
             return;
         }
 
-        // TODO: Persist the workout through the API once the endpoint is available.
-        this.snackBar.open(`"${this.nameControl.value}" saved (demo only)`, 'Close', { duration: 4000 });
+        const name = this.nameControl.value.trim();
+
+        this.isSaving.set(true);
+        this.workoutService
+            .createWorkout({
+                name,
+                exercises: this.workoutExercises().map(({ exercise, sets, reps, restSeconds }) => ({
+                    exercise_id: exercise.id,
+                    sets,
+                    reps,
+                    rest_seconds: restSeconds,
+                })),
+            })
+            .pipe(finalize(() => this.isSaving.set(false)))
+            .subscribe({
+                next: () => {
+                    this.snackBar.open(`"${name}" saved`, 'Close', { duration: 4000 });
+                    this.reset();
+                    onSaved();
+                },
+                error: (error: unknown) => this.handleSaveError(error),
+            });
+    }
+
+    private handleSaveError(error: unknown): void {
+        const body = error instanceof HttpErrorResponse ? (error.error as ValidationErrorResponse | null) : null;
+        const nameError = body?.errors?.['name']?.[0];
+
+        if (error instanceof HttpErrorResponse && error.status === HttpStatusCode.UnprocessableEntity && nameError) {
+            this.nameControl.setErrors({ server: nameError });
+            this.nameControl.markAsTouched();
+        }
+
+        this.snackBar.open(body?.message ?? 'Could not save the workout. Please try again.', 'Close', {
+            duration: 6000,
+        });
+    }
+
+    private reset(): void {
+        this.selectedMuscles.set([]);
+        this.goal.set(DEFAULT_GOAL);
+        this.workoutExercises.set([]);
+        this.nameControl.reset();
     }
 }
