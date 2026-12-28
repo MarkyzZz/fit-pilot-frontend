@@ -1,0 +1,44 @@
+<div class="flex flex-col gap-3 rounded-md border border-border bg-light p-3">
+    <div class="flex items-center gap-3">
+        <span
+            class="flex size-7 shrink-0 items-center justify-center rounded-full bg-light-primary text-xs font-semibold"
+            aria-hidden="true"
+        >
+            {{ position() }}
+        </span>
+        <div class="min-w-0 flex-1">
+            <h3 class="truncate text-sm font-semibold">{{ item().exercise.name }}</h3>
+            <p class="truncate text-xs capitalize text-muted">{{ item().exercise.primaryMuscles.join(', ') }}</p>
+        </div>
+        <div class="flex shrink-0 items-center">
+            <button
+                mat-icon-button
+                type="button"
+                [disabled]="isFirst()"
+                [attr.aria-label]="'Move ' + item().exercise.name + ' up'"
+                (click)="movedUp.emit()"
+            >
+                <i-tabler name="chevron-up" class="size-5! flex!" aria-hidden="true"></i-tabler>
+            </button>
+            <button
+                mat-icon-button
+                type="button"
+                [disabled]="isLast()"
+                [attr.aria-label]="'Move ' + item().exercise.name + ' down'"
+                (click)="movedDown.emit()"
+            >
+                <i-tabler name="chevron-down" class="size-5! flex!" aria-hidden="true"></i-tabler>
+            </button>
+            <button
+                mat-icon-button
+                type="button"
+                [attr.aria-label]="'Remove ' + item().exercise.name"
+                (click)="removed.emit()"
+            >
+                <i-tabler name="trash" class="size-5! flex!" aria-hidden="true"></i-tabler>
+            </button>
+        </div>
+    </div>
+
+    <fp-set-scheme-editor class="ps-10" [item]="item()" (changed)="changed.emit($event)" />
+</div>

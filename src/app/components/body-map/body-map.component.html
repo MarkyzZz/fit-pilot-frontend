@@ -1,0 +1,70 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<svg viewBox="0 0 200 400" class="body-map" role="group" [attr.aria-label]="title()">
+    <g class="silhouette" aria-hidden="true">
+        @for (path of silhouettePaths; track $index) {
+            <path [attr.d]="path" />
+        }
+    </g>
+
+    @for (region of regions(); track region.muscle) {
+        <g
+            class="muscle"
+            role="button"
+            tabindex="0"
+            [class.muscle--selected]="isSelected(region.muscle)"
+            [attr.aria-pressed]="isSelected(region.muscle)"
+            [attr.aria-label]="labels[region.muscle]"
+            (click)="muscleToggle.emit(region.muscle)"
+            (keydown.enter)="onKeydown($event, region.muscle)"
+            (keydown.space)="onKeydown($event, region.muscle)"
+        >
+            <title>{{ labels[region.muscle] }}</title>
+            @for (path of region.paths; track $index) {
+                <path [attr.d]="path" />
+            }
+        </g>
+    }
+</svg>

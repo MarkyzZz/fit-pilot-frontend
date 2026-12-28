@@ -1,0 +1,12 @@
+:host {
+    display: block;
+}
+
+.media-placeholder {
+    background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--primary-color) 12%, var(--mat-sys-surface)),
+        var(--mat-sys-surface-container-high)
+    );
+    color: var(--mat-sys-on-surface-variant);
+}

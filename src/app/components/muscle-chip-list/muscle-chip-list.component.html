@@ -1,0 +1,5 @@
+<mat-chip-listbox multiple aria-label="Select muscle groups" [value]="selectedMuscles()" (change)="onChange($event)">
+    @for (muscle of muscles; track muscle) {
+        <mat-chip-option [value]="muscle">{{ labels[muscle] }}</mat-chip-option>
+    }
+</mat-chip-listbox>

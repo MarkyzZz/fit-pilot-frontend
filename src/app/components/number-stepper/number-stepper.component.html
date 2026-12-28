@@ -1,0 +1,24 @@
+<div class="flex flex-col items-center gap-1" role="group" [attr.aria-label]="label()">
+    <span class="text-xs text-muted" aria-hidden="true">{{ label() }}</span>
+    <div class="flex items-center gap-1">
+        <button
+            mat-icon-button
+            type="button"
+            [disabled]="value() <= min()"
+            [attr.aria-label]="'Decrease ' + label()"
+            (click)="decrease()"
+        >
+            <i-tabler name="minus" class="size-4! flex!" aria-hidden="true"></i-tabler>
+        </button>
+        <output class="min-w-12 text-center text-base font-semibold" aria-live="polite">{{ shownValue() }}</output>
+        <button
+            mat-icon-button
+            type="button"
+            [disabled]="value() >= max()"
+            [attr.aria-label]="'Increase ' + label()"
+            (click)="increase()"
+        >
+            <i-tabler name="plus" class="size-4! flex!" aria-hidden="true"></i-tabler>
+        </button>
+    </div>
+</div>
