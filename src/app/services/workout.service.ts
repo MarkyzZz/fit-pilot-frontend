@@ -8,6 +8,7 @@ import {
     MuscleGroup,
     PaginatedResponse,
     RecommendedExerciseResponse,
+    WorkoutListItemResponse,
     WorkoutResponse,
 } from '@app/types';
 
@@ -28,6 +29,14 @@ export class WorkoutService {
             `${environment.apiUrl}/api/exercises/recommendations`,
             { params },
         );
+    }
+
+    public getWorkouts(page: number, perPage: number): Observable<PaginatedResponse<WorkoutListItemResponse[]>> {
+        const params = new HttpParams({ fromObject: { page, per_page: perPage } });
+
+        return this.http.get<PaginatedResponse<WorkoutListItemResponse[]>>(`${environment.apiUrl}/api/workouts`, {
+            params,
+        });
     }
 
     public createWorkout(request: CreateWorkoutRequest): Observable<ApiResponse<WorkoutResponse>> {

@@ -22,4 +22,5 @@ export * from './create-workout-exercise-request.type';
 export * from './create-workout-request.type';
 export * from './workout-exercise-response.type';
 export * from './workout-response.type';
+export * from './workout-list-item-response.type';
 export * from './validation-error-response.type';
