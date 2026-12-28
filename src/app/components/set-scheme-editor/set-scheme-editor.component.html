@@ -1,0 +1,29 @@
+<div class="flex flex-col gap-2">
+    <button
+        type="button"
+        class="scheme-toggle"
+        [attr.aria-expanded]="isOpen()"
+        [attr.aria-controls]="panelId()"
+        (click)="toggle()"
+    >
+        <span>{{ item().sets }} × {{ item().reps }} · {{ item().restSeconds | restTime }} rest</span>
+        <span class="sr-only">, edit sets, reps and rest for {{ item().exercise.name }}</span>
+        <i-tabler [name]="isOpen() ? 'chevron-up' : 'pencil'" class="size-4! flex!" aria-hidden="true"></i-tabler>
+    </button>
+
+    @if (isOpen()) {
+        <div [id]="panelId()" class="flex flex-wrap items-center justify-around gap-2 rounded-md bg-light-primary p-2">
+            <fp-number-stepper label="Sets" [value]="item().sets" (valueChange)="changed.emit({ sets: $event })" />
+            <fp-number-stepper label="Reps" [value]="item().reps" (valueChange)="changed.emit({ reps: $event })" />
+            <fp-number-stepper
+                label="Rest"
+                [value]="item().restSeconds"
+                [displayValue]="item().restSeconds | restTime"
+                [min]="15"
+                [max]="300"
+                [step]="15"
+                (valueChange)="changed.emit({ restSeconds: $event })"
+            />
+        </div>
+    }
+</div>

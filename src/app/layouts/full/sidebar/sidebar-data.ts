@@ -61,6 +61,11 @@ export const navItems: NavItem[] = [
         iconName: 'solar:dumbbell-large-line-duotone',
         route: '/exercises',
     },
+    {
+        displayName: 'Create workout',
+        iconName: 'solar:clipboard-add-line-duotone',
+        route: '/workouts/create',
+    },
 
     {
         navCap: 'Extra',

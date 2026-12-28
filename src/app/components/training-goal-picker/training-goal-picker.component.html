@@ -1,0 +1,13 @@
+<div class="flex flex-wrap items-center gap-3">
+    <span id="training-goal-label" class="text-sm font-medium">Goal</span>
+    <mat-button-toggle-group
+        hideSingleSelectionIndicator
+        aria-labelledby="training-goal-label"
+        [value]="goal()"
+        (change)="onChange($event)"
+    >
+        @for (goalOption of goals; track goalOption) {
+            <mat-button-toggle [value]="goalOption">{{ presets[goalOption].label }}</mat-button-toggle>
+        }
+    </mat-button-toggle-group>
+</div>

@@ -1,0 +1,36 @@
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { environment } from '@environments/environment';
+import {
+    ApiResponse,
+    CreateWorkoutRequest,
+    MuscleGroup,
+    PaginatedResponse,
+    RecommendedExerciseResponse,
+    WorkoutResponse,
+} from '@app/types';
+
+@Injectable({ providedIn: 'root' })
+export class WorkoutService {
+    private readonly http = inject(HttpClient);
+
+    public getRecommendations(
+        muscleGroups: MuscleGroup[],
+        page: number,
+        perPage: number,
+    ): Observable<PaginatedResponse<RecommendedExerciseResponse[]>> {
+        const params = new HttpParams({
+            fromObject: { 'muscle_groups[]': muscleGroups, page, per_page: perPage },
+        });
+
+        return this.http.get<PaginatedResponse<RecommendedExerciseResponse[]>>(
+            `${environment.apiUrl}/api/exercises/recommendations`,
+            { params },
+        );
+    }
+
+    public createWorkout(request: CreateWorkoutRequest): Observable<ApiResponse<WorkoutResponse>> {
+        return this.http.post<ApiResponse<WorkoutResponse>>(`${environment.apiUrl}/api/workouts`, request);
+    }
+}

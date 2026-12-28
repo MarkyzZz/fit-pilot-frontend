@@ -1,0 +1,207 @@
+<mat-card class="cardWithShadow">
+    <mat-card-content>
+        <h1 class="mb-1 text-xl font-semibold">Create workout</h1>
+        <p class="mb-4 text-sm text-muted">Three quick steps: pick muscles, choose exercises, then fine-tune.</p>
+
+        <mat-stepper #stepper linear aria-label="Create workout steps">
+            <!-- Step 1 -->
+            <mat-step label="Target muscles" [completed]="builder.selectedMuscles().length > 0">
+                <div class="flex flex-col gap-6 pt-4 lg:flex-row lg:items-start">
+                    <div class="flex flex-col gap-3 lg:w-1/2">
+                        <mat-button-toggle-group
+                            hideSingleSelectionIndicator
+                            class="self-center"
+                            aria-label="Body side"
+                            [value]="view()"
+                            (change)="onViewChange($event)"
+                        >
+                            <mat-button-toggle value="front">Front</mat-button-toggle>
+                            <mat-button-toggle value="back">Back</mat-button-toggle>
+                        </mat-button-toggle-group>
+                        <div class="body-stage rounded-md py-6">
+                            <fp-body-map
+                                class="mx-auto block h-[28rem] w-64"
+                                [view]="view()"
+                                [selectedMuscles]="builder.selectedMuscles()"
+                                (muscleToggle)="builder.toggleMuscle($event)"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-4 lg:w-1/2">
+                        <div>
+                            <h2 class="text-base font-semibold">What do you want to train today?</h2>
+                            <p class="text-sm text-muted">
+                                Tap the body (switch between front and back) or pick from the list. You can choose several.
+                            </p>
+                        </div>
+                        <fp-muscle-chip-list
+                            [selectedMuscles]="builder.selectedMuscles()"
+                            (selectionChange)="builder.setMuscles($event)"
+                        />
+                        <p class="text-sm" aria-live="polite">
+                            @if (builder.isLoadingRecommendations()) {
+                                Finding matching exercises…
+                            } @else {
+                                <strong>{{ builder.recommendationsTotal() }}</strong> exercises match your selection.
+                            }
+                        </p>
+                        <div class="flex gap-3">
+                            <button mat-flat-button matStepperNext type="button" [disabled]="builder.selectedMuscles().length === 0">
+                                Continue
+                            </button>
+                            @if (builder.selectedMuscles().length > 0) {
+                                <button mat-button type="button" (click)="builder.clearMuscles()">Clear</button>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </mat-step>
+
+            <!-- Step 2 -->
+            <mat-step label="Choose exercises" [completed]="builder.workoutExercises().length > 0">
+                <div class="flex flex-col gap-4 pt-4">
+                    <div class="flex flex-col gap-3 rounded-md border border-border p-4">
+                        <fp-training-goal-picker [goal]="builder.goal()" (goalChange)="builder.setGoal($event)" />
+                    </div>
+                    <p class="text-sm text-muted" aria-live="polite">
+                        {{ builder.workoutExercises().length }} selected · tap a card to add or remove it
+                    </p>
+                    @if (builder.isLoadingRecommendations()) {
+                        <div class="flex justify-center py-8">
+                            <mat-spinner diameter="40" aria-label="Loading exercises" />
+                        </div>
+                    } @else if (builder.hasRecommendationsError()) {
+                        <div class="flex flex-col items-start gap-3 rounded-md border border-border p-4" role="alert">
+                            <p class="text-sm">We couldn't load exercises. Check your connection and try again.</p>
+                            <button mat-stroked-button type="button" (click)="builder.reloadRecommendations()">Retry</button>
+                        </div>
+                    } @else if (builder.recommendedExercises().length === 0) {
+                        <p class="text-sm text-muted">No exercises match these muscles. Go back and pick other muscles.</p>
+                    }
+                    <ul
+                        class="grid grid-cols-1 gap-4 sm:grid-cols-2"
+                        aria-label="Recommended exercises"
+                        [class.hidden]="builder.isLoadingRecommendations() || builder.hasRecommendationsError()"
+                    >
+                        @for (recommendation of builder.recommendedExercises(); track recommendation.id) {
+                            <li>
+                                <button
+                                    type="button"
+                                    class="exercise-tile flex h-full w-full flex-col overflow-hidden rounded-md border-2 text-start"
+                                    [class.exercise-tile--selected]="builder.isAdded(recommendation.id)"
+                                    [attr.aria-pressed]="builder.isAdded(recommendation.id)"
+                                    (click)="builder.toggleExercise(recommendation)"
+                                >
+                                    <fp-exercise-media class="w-full" />
+                                    <span class="flex w-full flex-1 flex-col gap-3 p-4">
+                                        <span class="flex w-full items-start justify-between gap-2">
+                                            <span class="text-sm font-semibold">{{ recommendation.name }}</span>
+                                            <i-tabler
+                                                class="size-5! flex! shrink-0"
+                                                aria-hidden="true"
+                                                [name]="builder.isAdded(recommendation.id) ? 'circle-check-filled' : 'circle-plus'"
+                                            ></i-tabler>
+                                        </span>
+                                        <span class="line-clamp-2 text-xs text-muted">{{ recommendation.instructions[0] }}</span>
+                                        <span class="mt-auto flex flex-wrap gap-2">
+                                            <span
+                                                class="rounded-full px-2 py-0.5 text-xs font-medium capitalize"
+                                                [class]="difficultyClasses[recommendation.level]"
+                                            >
+                                                {{ recommendation.level }}
+                                            </span>
+                                            <span class="rounded-full bg-light-primary px-2 py-0.5 text-xs capitalize">
+                                                {{ recommendation.equipment }}
+                                            </span>
+                                            @if (!recommendation.isPrimaryMatch) {
+                                                <span class="rounded-full border border-border px-2 py-0.5 text-xs">Secondary</span>
+                                            }
+                                        </span>
+                                        @if (builder.findWorkoutExercise(recommendation.id); as added) {
+                                            <span class="text-xs font-semibold">
+                                                {{ added.sets }} × {{ added.reps }} · adjust in the next step
+                                            </span>
+                                        }
+                                    </span>
+                                </button>
+                            </li>
+                        }
+                    </ul>
+                    @if (builder.recommendationsTotal() > pageSize) {
+                        <mat-paginator
+                            aria-label="Recommended exercises pages"
+                            [length]="builder.recommendationsTotal()"
+                            [pageSize]="pageSize"
+                            [pageIndex]="builder.pageIndex()"
+                            [hidePageSize]="true"
+                            (page)="onPage($event)"
+                        />
+                    }
+                    <div class="flex gap-3">
+                        <button mat-stroked-button matStepperPrevious type="button">Back</button>
+                        <button mat-flat-button matStepperNext type="button" [disabled]="builder.workoutExercises().length === 0">
+                            Continue
+                        </button>
+                    </div>
+                </div>
+            </mat-step>
+
+            <!-- Step 3 -->
+            <mat-step label="Fine-tune & save">
+                <div class="grid grid-cols-12 gap-6 pt-4">
+                    <div class="col-span-12 flex flex-col gap-3 lg:col-span-8">
+                        <div>
+                            <h2 class="text-base font-semibold">Review your workout</h2>
+                            <p class="text-sm text-muted">Tap the sets × reps tag of an exercise to adjust it.</p>
+                        </div>
+                        <ol class="flex flex-col gap-3" aria-label="Workout exercises">
+                            @for (item of builder.workoutExercises(); track item.exercise.id; let index = $index, first = $first, last = $last) {
+                                <li>
+                                    <fp-workout-exercise-item
+                                        [item]="item"
+                                        [position]="index + 1"
+                                        [isFirst]="first"
+                                        [isLast]="last"
+                                        (changed)="builder.updateExercise(item.exercise.id, $event)"
+                                        (removed)="builder.removeExercise(item.exercise.id)"
+                                        (movedUp)="builder.moveExercise(index, index - 1)"
+                                        (movedDown)="builder.moveExercise(index, index + 1)"
+                                    />
+                                </li>
+                            }
+                        </ol>
+                    </div>
+
+                    <aside class="col-span-12 flex flex-col gap-4 rounded-md bg-light-primary p-4 lg:col-span-4 lg:self-start" aria-label="Workout summary">
+                        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                            <mat-label>Workout name</mat-label>
+                            <input matInput maxlength="60" placeholder="e.g. Upper body A" [formControl]="builder.nameControl" />
+                            @if (builder.nameControl.hasError('required')) {
+                                <mat-error>Give your workout a name</mat-error>
+                            } @else if (builder.nameControl.hasError('server')) {
+                                <mat-error>{{ builder.nameControl.getError('server') }}</mat-error>
+                            }
+                        </mat-form-field>
+                        <ul class="flex flex-col gap-2 text-sm">
+                            <li class="flex justify-between"><span>Exercises</span><strong>{{ builder.workoutExercises().length }}</strong></li>
+                            <li class="flex justify-between"><span>Total sets</span><strong>{{ builder.totalSets() }}</strong></li>
+                            <li class="flex justify-between"><span>Estimated time</span><strong>{{ builder.estimatedMinutes() }} min</strong></li>
+                        </ul>
+                        <div class="flex flex-wrap gap-2">
+                            @for (muscle of builder.selectedMuscles(); track muscle) {
+                                <span class="rounded-full bg-light px-3 py-1 text-xs font-medium">{{ builder.muscleLabel(muscle) }}</span>
+                            }
+                        </div>
+                        <div class="flex gap-3">
+                            <button mat-stroked-button matStepperPrevious type="button">Back</button>
+                            <button mat-flat-button type="button" class="flex-1" [disabled]="!builder.canSave() || builder.isSaving()" (click)="save(stepper)">
+                                {{ builder.isSaving() ? 'Saving…' : 'Save workout' }}
+                            </button>
+                        </div>
+                    </aside>
+                </div>
+            </mat-step>
+        </mat-stepper>
+    </mat-card-content>
+</mat-card>

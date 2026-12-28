@@ -77,4 +77,5 @@ Thumbs.db
 /.agents
 .mcp.json
 CLAUDE.md
+/tasks
 AGENTS.md
