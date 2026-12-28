@@ -10,6 +10,7 @@ import { BodyView, MuscleGroup } from '@app/types';
 export class BodyMapComponent {
     public readonly view = input<BodyView>('front');
     public readonly selectedMuscles = input<MuscleGroup[]>([]);
+    public readonly secondaryMuscles = input<MuscleGroup[]>([]);
 
     public readonly muscleToggle = output<MuscleGroup>();
 
@@ -20,6 +21,10 @@ export class BodyMapComponent {
 
     public isSelected(muscle: MuscleGroup): boolean {
         return this.selectedMuscles().includes(muscle);
+    }
+
+    public isSecondary(muscle: MuscleGroup): boolean {
+        return !this.isSelected(muscle) && this.secondaryMuscles().includes(muscle);
     }
 
     public onKeydown(event: Event, muscle: MuscleGroup): void {
