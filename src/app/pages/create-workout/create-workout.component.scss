@@ -1,0 +1,35 @@
+:host {
+    display: block;
+}
+
+.body-stage {
+    background: radial-gradient(
+        circle at 50% 40%,
+        color-mix(in srgb, var(--primary-color) 14%, transparent),
+        transparent 70%
+    );
+}
+
+.exercise-tile {
+    border-color: var(--mat-sys-outline-variant);
+    background: var(--mat-sys-surface);
+    color: inherit;
+    cursor: pointer;
+    transition:
+        border-color 150ms ease,
+        background-color 150ms ease;
+
+    &:hover {
+        border-color: var(--primary-color);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--mat-sys-on-surface);
+        outline-offset: 2px;
+    }
+
+    &--selected {
+        border-color: var(--primary-color);
+        background: color-mix(in srgb, var(--primary-color) 8%, var(--mat-sys-surface));
+    }
+}
