@@ -1,0 +1,41 @@
+<mat-card class="workout-card cardWithShadow relative h-full overflow-hidden">
+    <div
+        class="body-thumb flex justify-center gap-4 py-5"
+        inert
+        aria-hidden="true"
+    >
+        <fp-body-map
+            class="block h-44 w-22"
+            view="front"
+            [selectedMuscles]="workout().muscleGroups"
+            [secondaryMuscles]="workout().secondaryMuscleGroups"
+        />
+        <fp-body-map
+            class="block h-44 w-22"
+            view="back"
+            [selectedMuscles]="workout().muscleGroups"
+            [secondaryMuscles]="workout().secondaryMuscleGroups"
+        />
+    </div>
+    <mat-card-content class="flex flex-col gap-2">
+        <h2 class="text-base font-semibold">
+            <a
+                class="stretched-link"
+                [routerLink]="['/workouts', workout().id]"
+                >{{ workout().name }}</a
+            >
+        </h2>
+        @if (workout().muscleGroups.length > 0 || workout().secondaryMuscleGroups.length > 0) {
+            <p class="text-sm">
+                <span class="font-medium">{{ workout().muscleGroups | muscleList }}</span>
+                @if (workout().secondaryMuscleGroups.length > 0) {
+                    <span class="text-muted"> + {{ workout().secondaryMuscleGroups | muscleList: ', ' }}</span>
+                }
+            </p>
+        }
+        <div class="mt-1 flex items-center justify-between border-t border-border pt-3 text-xs text-muted">
+            <span>{{ workout().exerciseCount }} {{ workout().exerciseCount === 1 ? 'exercise' : 'exercises' }}</span>
+            <span>Created {{ workout().createdAt | date: 'd MMM y' }}</span>
+        </div>
+    </mat-card-content>
+</mat-card>
