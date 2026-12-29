@@ -15,6 +15,7 @@ export * from './revenue-updates/revenue-updates.component';
 export * from './set-scheme-editor/set-scheme-editor.component';
 export * from './top-projects/top-projects.component';
 export * from './training-goal-picker/training-goal-picker.component';
+export * from './workout-builder/workout-builder.component';
 export * from './workout-card/workout-card.component';
 export * from './workout-exercise-item/workout-exercise-item.component';
 export * from './workout-exercise-summary/workout-exercise-summary.component';

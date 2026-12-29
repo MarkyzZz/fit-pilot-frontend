@@ -1,0 +1,211 @@
+<mat-stepper linear aria-label="Workout steps">
+    <!-- Step 1 -->
+    <mat-step label="Target muscles" [completed]="recommendations.selectedMuscles().length > 0">
+        <div class="flex flex-col gap-6 pt-4 lg:flex-row lg:items-start">
+            <div class="flex flex-col gap-3 lg:w-1/2">
+                <mat-button-toggle-group
+                    hideSingleSelectionIndicator
+                    class="self-center"
+                    aria-label="Body side"
+                    [value]="view()"
+                    (change)="onViewChange($event)"
+                >
+                    <mat-button-toggle value="front">Front</mat-button-toggle>
+                    <mat-button-toggle value="back">Back</mat-button-toggle>
+                </mat-button-toggle-group>
+                <div class="body-stage rounded-md py-6">
+                    <fp-body-map
+                        class="mx-auto block h-[28rem] w-64"
+                        [view]="view()"
+                        [selectedMuscles]="recommendations.selectedMuscles()"
+                        (muscleToggle)="recommendations.toggleMuscle($event)"
+                    />
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-4 lg:w-1/2">
+                <div>
+                    <h2 class="text-base font-semibold">What do you want to train today?</h2>
+                    <p class="text-sm text-muted">
+                        Tap the body (switch between front and back) or pick from the list. You can choose several.
+                    </p>
+                </div>
+                <fp-muscle-chip-list
+                    [selectedMuscles]="recommendations.selectedMuscles()"
+                    (selectionChange)="recommendations.setMuscles($event)"
+                />
+                <p class="text-sm" aria-live="polite">
+                    @if (recommendations.isLoading()) {
+                        Finding matching exercises…
+                    } @else {
+                        <strong>{{ recommendations.total() }}</strong> exercises match your selection.
+                    }
+                </p>
+                <div class="flex gap-3">
+                    <button mat-flat-button matStepperNext type="button" [disabled]="recommendations.selectedMuscles().length === 0">
+                        Continue
+                    </button>
+                    @if (recommendations.selectedMuscles().length > 0) {
+                        <button mat-button type="button" (click)="recommendations.clearMuscles()">Clear</button>
+                    }
+                </div>
+            </div>
+        </div>
+    </mat-step>
+
+    <!-- Step 2 -->
+    <mat-step label="Choose exercises" [completed]="draft.exercises().length > 0">
+        <div class="flex flex-col gap-4 pt-4">
+            <div class="flex flex-col gap-3 rounded-md border border-border p-4">
+                <fp-training-goal-picker [goal]="draft.goal()" (goalChange)="draft.setGoal($event)" />
+            </div>
+            <p class="text-sm text-muted" aria-live="polite">
+                {{ draft.exercises().length }} selected · tap a card to add or remove it
+            </p>
+            @if (recommendations.isLoading()) {
+                <div class="flex justify-center py-8">
+                    <mat-spinner diameter="40" aria-label="Loading exercises" />
+                </div>
+            } @else if (recommendations.hasError()) {
+                <div class="flex flex-col items-start gap-3 rounded-md border border-border p-4" role="alert">
+                    <p class="text-sm">We couldn't load exercises. Check your connection and try again.</p>
+                    <button mat-stroked-button type="button" (click)="recommendations.reload()">Retry</button>
+                </div>
+            } @else if (recommendations.exercises().length === 0) {
+                <p class="text-sm text-muted">No exercises match these muscles. Go back and pick other muscles.</p>
+            }
+            <ul
+                class="grid grid-cols-1 gap-4 sm:grid-cols-2"
+                aria-label="Recommended exercises"
+                [class.hidden]="recommendations.isLoading() || recommendations.hasError()"
+            >
+                @for (recommendation of recommendations.exercises(); track recommendation.id) {
+                    <li>
+                        <button
+                            type="button"
+                            class="exercise-tile flex h-full w-full flex-col overflow-hidden rounded-md border-2 text-start"
+                            [class.exercise-tile--selected]="draft.isAdded(recommendation.id)"
+                            [attr.aria-pressed]="draft.isAdded(recommendation.id)"
+                            (click)="draft.toggleExercise(recommendation)"
+                        >
+                            <fp-exercise-media class="w-full" />
+                            <span class="flex w-full flex-1 flex-col gap-3 p-4">
+                                <span class="flex w-full items-start justify-between gap-2">
+                                    <span class="text-sm font-semibold">{{ recommendation.name }}</span>
+                                    <i-tabler
+                                        class="size-5! flex! shrink-0"
+                                        aria-hidden="true"
+                                        [name]="draft.isAdded(recommendation.id) ? 'circle-check-filled' : 'circle-plus'"
+                                    ></i-tabler>
+                                </span>
+                                <span class="line-clamp-2 text-xs text-muted">{{ recommendation.instructions[0] }}</span>
+                                <span class="mt-auto flex flex-wrap gap-2">
+                                    <span
+                                        class="rounded-full px-2 py-0.5 text-xs font-medium capitalize"
+                                        [class]="difficultyClasses[recommendation.level]"
+                                    >
+                                        {{ recommendation.level }}
+                                    </span>
+                                    <span class="rounded-full bg-light-primary px-2 py-0.5 text-xs capitalize">
+                                        {{ recommendation.equipment }}
+                                    </span>
+                                    @if (!recommendation.isPrimaryMatch) {
+                                        <span class="rounded-full border border-border px-2 py-0.5 text-xs">Secondary</span>
+                                    }
+                                </span>
+                                @if (draft.findExercise(recommendation.id); as added) {
+                                    <span class="text-xs font-semibold">
+                                        {{ added.sets }} × {{ added.reps }} · adjust in the next step
+                                    </span>
+                                }
+                            </span>
+                        </button>
+                    </li>
+                }
+            </ul>
+            @if (recommendations.total() > recommendations.pageSize) {
+                <mat-paginator
+                    aria-label="Recommended exercises pages"
+                    [length]="recommendations.total()"
+                    [pageSize]="recommendations.pageSize"
+                    [pageIndex]="recommendations.pageIndex()"
+                    [hidePageSize]="true"
+                    (page)="onPage($event)"
+                />
+            }
+            <div class="flex gap-3">
+                <button mat-stroked-button matStepperPrevious type="button">Back</button>
+                <button mat-flat-button matStepperNext type="button" [disabled]="draft.exercises().length === 0">
+                    Continue
+                </button>
+            </div>
+        </div>
+    </mat-step>
+
+    <!-- Step 3 -->
+    <mat-step label="Fine-tune & save">
+        <div class="grid grid-cols-12 gap-6 pt-4">
+            <div class="col-span-12 flex flex-col gap-3 lg:col-span-8">
+                <div>
+                    <h2 class="text-base font-semibold">Review your workout</h2>
+                    <p class="text-sm text-muted">Tap the sets × reps tag of an exercise to adjust it.</p>
+                </div>
+                <ol class="flex flex-col gap-3" aria-label="Workout exercises">
+                    @for (item of draft.exercises(); track item.exercise.id; let index = $index, first = $first, last = $last) {
+                        <li>
+                            <fp-workout-exercise-item
+                                [item]="item"
+                                [position]="index + 1"
+                                [isFirst]="first"
+                                [isLast]="last"
+                                (changed)="draft.updateExercise(item.exercise.id, $event)"
+                                (removed)="draft.removeExercise(item.exercise.id)"
+                                (movedUp)="draft.moveExercise(index, index - 1)"
+                                (movedDown)="draft.moveExercise(index, index + 1)"
+                            />
+                        </li>
+                    }
+                </ol>
+            </div>
+
+            <aside class="col-span-12 flex flex-col gap-4 rounded-md bg-light-primary p-4 lg:col-span-4 lg:self-start" aria-label="Workout summary">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                    <mat-label>Workout name</mat-label>
+                    <input matInput maxlength="60" placeholder="e.g. Upper body A" [formControl]="draft.nameControl" />
+                    @if (draft.nameControl.hasError('required')) {
+                        <mat-error>Give your workout a name</mat-error>
+                    } @else if (draft.nameControl.hasError('server')) {
+                        <mat-error>{{ draft.nameControl.getError('server') }}</mat-error>
+                    }
+                </mat-form-field>
+                <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                    <mat-label>Notes (optional)</mat-label>
+                    <textarea
+                        matInput
+                        rows="3"
+                        maxlength="2000"
+                        placeholder="e.g. Warm up for 5 minutes first"
+                        [formControl]="draft.notesControl"
+                    ></textarea>
+                    <mat-error>{{ draft.notesControl.getError('server') }}</mat-error>
+                </mat-form-field>
+                <ul class="flex flex-col gap-2 text-sm">
+                    <li class="flex justify-between"><span>Exercises</span><strong>{{ draft.exercises().length }}</strong></li>
+                    <li class="flex justify-between"><span>Total sets</span><strong>{{ draft.exercises() | totalSets }}</strong></li>
+                    <li class="flex justify-between"><span>Estimated time</span><strong>{{ draft.exercises() | estimatedMinutes }} min</strong></li>
+                </ul>
+                <div class="flex flex-wrap gap-2">
+                    @for (muscle of recommendations.selectedMuscles(); track muscle) {
+                        <span class="rounded-full bg-light px-3 py-1 text-xs font-medium">{{ muscle | muscleLabel }}</span>
+                    }
+                </div>
+                <div class="flex gap-3">
+                    <button mat-stroked-button matStepperPrevious type="button">Back</button>
+                    <button mat-flat-button type="button" class="flex-1" [disabled]="!draft.canSave() || isSaving()" (click)="save()">
+                        {{ isSaving() ? 'Saving…' : saveLabel() }}
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </mat-step>
+</mat-stepper>
