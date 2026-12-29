@@ -1,5 +1,6 @@
 export * from './blog-card/blog-card.component';
 export * from './body-map/body-map.component';
+export * from './body-map-pair/body-map-pair.component';
 export * from './exercise-list/exercise-list.component';
 export * from './exercise-media/exercise-media.component';
 export * from './exercise-thumbnail/exercise-thumbnail.component';
