@@ -1,11 +1,11 @@
 import { Component, input } from '@angular/core';
-import { RestTimePipe } from '@app/pipes';
+import { ExerciseDetailsPipe, RestTimePipe } from '@app/pipes';
 import { WorkoutExerciseResponse } from '@app/types';
 import { ExerciseThumbnailComponent } from '../exercise-thumbnail/exercise-thumbnail.component';
 
 @Component({
     selector: 'fp-workout-exercise-summary',
-    imports: [ExerciseThumbnailComponent, RestTimePipe],
+    imports: [ExerciseThumbnailComponent, ExerciseDetailsPipe, RestTimePipe],
     templateUrl: './workout-exercise-summary.component.html',
     styleUrl: './workout-exercise-summary.component.scss',
     host: {

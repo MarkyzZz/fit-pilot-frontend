@@ -12,9 +12,7 @@
 </div>
 <div class="min-w-0 flex-1">
     <h3 class="truncate text-sm font-semibold">{{ item().exercise.name }}</h3>
-    <p class="truncate text-xs capitalize text-muted">
-        {{ item().exercise.primaryMuscles.join(', ') }} · {{ item().exercise.equipment }}
-    </p>
+    <p class="truncate text-xs capitalize text-muted">{{ item().exercise | exerciseDetails }}</p>
 </div>
 <div class="flex shrink-0 flex-col items-end gap-1">
     <span class="rounded-full bg-light-primary px-3 py-1 text-xs font-semibold">
