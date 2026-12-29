@@ -1,0 +1,26 @@
+<h2
+    mat-dialog-title
+    class="break-words"
+>
+    {{ data.title }}
+</h2>
+<mat-dialog-content>
+    <p class="text-muted">{{ data.message }}</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+    <button
+        mat-stroked-button
+        type="button"
+        [mat-dialog-close]="false"
+    >
+        Cancel
+    </button>
+    <button
+        mat-flat-button
+        type="button"
+        [class.destructive]="data.destructive"
+        [mat-dialog-close]="true"
+    >
+        {{ data.confirmLabel }}
+    </button>
+</mat-dialog-actions>
