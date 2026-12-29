@@ -17,4 +17,5 @@ export * from './training-goal-picker/training-goal-picker.component';
 export * from './workout-card/workout-card.component';
 export * from './workout-exercise-item/workout-exercise-item.component';
 export * from './workout-exercise-summary/workout-exercise-summary.component';
+export * from './workout-summary/workout-summary.component';
 export * from './yearly-breakup/yearly-breakup.component';

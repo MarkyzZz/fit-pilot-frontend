@@ -13,9 +13,8 @@ import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TablerIconComponent } from 'angular-tabler-icons';
-import { BodyMapPairComponent, LegendSwatchComponent, WorkoutExerciseSummaryComponent } from '@app/components';
+import { WorkoutExerciseSummaryComponent, WorkoutSummaryComponent } from '@app/components';
 import { MaterialModule } from '@app/material.module';
-import { EstimatedMinutesPipe, MuscleListPipe, TotalSetsPipe } from '@app/pipes';
 import { WorkoutService } from '@app/services';
 
 @Component({
@@ -25,12 +24,8 @@ import { WorkoutService } from '@app/services';
         RouterLink,
         DatePipe,
         TablerIconComponent,
-        BodyMapPairComponent,
-        LegendSwatchComponent,
         WorkoutExerciseSummaryComponent,
-        MuscleListPipe,
-        TotalSetsPipe,
-        EstimatedMinutesPipe,
+        WorkoutSummaryComponent,
     ],
     templateUrl: './workout-detail.component.html',
     styleUrl: './workout-detail.component.scss',
