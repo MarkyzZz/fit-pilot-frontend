@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
-import { noAuthGuard } from '../../guards/no-auth.guard';
-import { unverifiedGuard } from '../../guards/unverified.guard';
+import { noAuthGuard, unverifiedGuard } from '@app/guards';
 
 export const AuthenticationRoutes: Routes = [
     {

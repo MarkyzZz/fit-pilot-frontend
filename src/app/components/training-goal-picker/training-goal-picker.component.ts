@@ -11,7 +11,7 @@ import { TrainingGoal } from '@app/types';
     styleUrl: './training-goal-picker.component.scss',
 })
 export class TrainingGoalPickerComponent {
-    public readonly goal = input.required<TrainingGoal>();
+    public readonly goal = input.required<TrainingGoal | null>();
 
     public readonly goalChange = output<TrainingGoal>();
 

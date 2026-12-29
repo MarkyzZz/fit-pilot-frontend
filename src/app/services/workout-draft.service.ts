@@ -3,11 +3,12 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, Validators } from '@angular/forms';
 import { TRAINING_GOAL_PRESETS } from '@app/constants';
 import {
-    CreateWorkoutRequest,
     ExerciseResponse,
     TrainingGoal,
     WorkoutExercise,
     WorkoutExerciseChanges,
+    WorkoutRequest,
+    WorkoutResponse,
 } from '@app/types';
 
 /** Holds the state of a workout while it is being built. Provided per page, not as a singleton. */
@@ -15,19 +16,29 @@ import {
 export class WorkoutDraftService {
     private readonly defaultGoal: TrainingGoal = 'muscle';
 
-    public readonly goal = signal<TrainingGoal>(this.defaultGoal);
+    public readonly goal = signal<TrainingGoal | null>(this.defaultGoal);
     public readonly exercises = signal<WorkoutExercise[]>([]);
     public readonly nameControl = new FormControl('', {
         nonNullable: true,
         validators: [Validators.required, Validators.maxLength(60)],
     });
+    public readonly notesControl = new FormControl('', {
+        nonNullable: true,
+        validators: [Validators.maxLength(2000)],
+    });
 
     private readonly nameStatus = toSignal(this.nameControl.statusChanges, { initialValue: this.nameControl.status });
+    private readonly notesStatus = toSignal(this.notesControl.statusChanges, {
+        initialValue: this.notesControl.status,
+    });
+    private savedRequest = '';
     private readonly addedExerciseIds = computed(
         () => new Set(this.exercises().map((workoutExercise) => workoutExercise.exercise.id)),
     );
 
-    public readonly canSave = computed(() => this.exercises().length > 0 && this.nameStatus() === 'VALID');
+    public readonly canSave = computed(
+        () => this.exercises().length > 0 && this.nameStatus() === 'VALID' && this.notesStatus() === 'VALID',
+    );
 
     /** Applies the goal's sets, reps and rest to every exercise and to exercises added later. */
     public setGoal(goal: TrainingGoal): void {
@@ -60,7 +71,7 @@ export class WorkoutDraftService {
             return;
         }
 
-        const { sets, reps, restSeconds } = TRAINING_GOAL_PRESETS[this.goal()];
+        const { sets, reps, restSeconds } = TRAINING_GOAL_PRESETS[this.goal() ?? this.defaultGoal];
 
         this.exercises.update((workoutExercises) => [...workoutExercises, { exercise, sets, reps, restSeconds }]);
     }
@@ -95,14 +106,24 @@ export class WorkoutDraftService {
         );
     }
 
-    public setNameError(message: string): void {
-        this.nameControl.setErrors({ server: message });
-        this.nameControl.markAsTouched();
+    public setServerErrors(errors: Record<string, string[]>): void {
+        const fields = [
+            { message: errors['name']?.[0], control: this.nameControl },
+            { message: errors['notes']?.[0], control: this.notesControl },
+        ];
+
+        for (const { message, control } of fields) {
+            if (message) {
+                control.setErrors({ server: message });
+                control.markAsTouched();
+            }
+        }
     }
 
-    public toRequest(): CreateWorkoutRequest {
+    public toRequest(): WorkoutRequest {
         return {
             name: this.nameControl.value.trim(),
+            notes: this.notesControl.value.trim() || null,
             exercises: this.exercises().map(({ exercise, sets, reps, restSeconds }) => ({
                 exercise_id: exercise.id,
                 sets,
@@ -112,9 +133,35 @@ export class WorkoutDraftService {
         };
     }
 
+    public load(workout: WorkoutResponse): void {
+        const defaultRestSeconds = TRAINING_GOAL_PRESETS[this.defaultGoal].restSeconds;
+
+        this.goal.set(null);
+        this.exercises.set(
+            workout.exercises.map(({ exercise, sets, reps, restSeconds }) => ({
+                exercise,
+                sets,
+                reps,
+                restSeconds: restSeconds ?? defaultRestSeconds,
+            })),
+        );
+        this.nameControl.reset(workout.name);
+        this.notesControl.reset(workout.notes ?? '');
+        this.markSaved();
+    }
+
+    public markSaved(): void {
+        this.savedRequest = JSON.stringify(this.toRequest());
+    }
+
+    public hasUnsavedChanges(): boolean {
+        return JSON.stringify(this.toRequest()) !== this.savedRequest;
+    }
+
     public reset(): void {
         this.goal.set(this.defaultGoal);
         this.exercises.set([]);
         this.nameControl.reset();
+        this.notesControl.reset();
     }
 }

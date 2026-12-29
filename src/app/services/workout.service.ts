@@ -5,11 +5,11 @@ import { environment } from '@environments/environment';
 import { PerPage } from '@app/enums';
 import {
     ApiResponse,
-    CreateWorkoutRequest,
     MuscleGroup,
     PaginatedResponse,
     RecommendedExerciseResponse,
     WorkoutListItemResponse,
+    WorkoutRequest,
     WorkoutResponse,
 } from '@app/types';
 
@@ -44,8 +44,12 @@ export class WorkoutService {
         return this.http.get<ApiResponse<WorkoutResponse>>(`${environment.apiUrl}/api/workouts/${id}`);
     }
 
-    public createWorkout(request: CreateWorkoutRequest): Observable<ApiResponse<WorkoutResponse>> {
+    public createWorkout(request: WorkoutRequest): Observable<ApiResponse<WorkoutResponse>> {
         return this.http.post<ApiResponse<WorkoutResponse>>(`${environment.apiUrl}/api/workouts`, request);
+    }
+
+    public updateWorkout(id: number, request: WorkoutRequest): Observable<ApiResponse<WorkoutResponse>> {
+        return this.http.put<ApiResponse<WorkoutResponse>>(`${environment.apiUrl}/api/workouts/${id}`, request);
     }
 
     public deleteWorkout(id: number): Observable<void> {
