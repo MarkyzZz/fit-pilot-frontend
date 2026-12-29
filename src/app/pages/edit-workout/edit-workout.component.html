@@ -1,0 +1,86 @@
+@if (workout(); as workout) {
+    <mat-card class="cardWithShadow">
+        <mat-card-content>
+            <a
+                class="mb-2 inline-flex items-center gap-1 text-sm text-muted hover:underline"
+                [routerLink]="['/workouts', workout.id]"
+            >
+                <i-tabler
+                    name="arrow-left"
+                    class="size-4! flex!"
+                    aria-hidden="true"
+                ></i-tabler>
+                {{ workout.name }}
+            </a>
+            <h1
+                #heading
+                class="mb-1 text-xl font-semibold outline-none"
+                tabindex="-1"
+            >
+                Edit workout
+            </h1>
+            <p class="mb-4 text-sm text-muted">Change the muscles, exercises, sets and reps, then save your changes.</p>
+
+            <fp-workout-builder
+                saveLabel="Save changes"
+                [workoutId]="workout.id"
+                (saved)="onSaved($event)"
+            />
+        </mat-card-content>
+    </mat-card>
+} @else if (workoutResource.isLoading()) {
+    <div class="flex justify-center py-12">
+        <mat-spinner
+            diameter="40"
+            aria-label="Loading workout"
+        />
+    </div>
+} @else if (isNotFound()) {
+    <mat-card class="cardWithShadow">
+        <mat-card-content class="flex flex-col items-center gap-3 py-12 text-center">
+            <i-tabler
+                name="barbell-off"
+                class="size-10! flex! text-muted"
+                aria-hidden="true"
+            ></i-tabler>
+            <h1
+                #heading
+                class="text-base font-semibold outline-none"
+                tabindex="-1"
+            >
+                Workout not found
+            </h1>
+            <p class="text-sm text-muted">It may have been deleted, or the link is wrong.</p>
+            <a
+                mat-flat-button
+                routerLink="/workouts"
+                class="mt-2"
+                >Back to My workouts</a
+            >
+        </mat-card-content>
+    </mat-card>
+} @else {
+    <mat-card
+        class="cardWithShadow"
+        role="alert"
+    >
+        <mat-card-content class="flex flex-col items-center gap-3 py-12 text-center">
+            <h1
+                #heading
+                class="text-base font-semibold outline-none"
+                tabindex="-1"
+            >
+                Couldn't load the workout
+            </h1>
+            <p class="text-sm text-muted">Please check your connection and try again.</p>
+            <button
+                mat-flat-button
+                type="button"
+                class="mt-2"
+                (click)="workoutResource.reload()"
+            >
+                Try again
+            </button>
+        </mat-card-content>
+    </mat-card>
+}

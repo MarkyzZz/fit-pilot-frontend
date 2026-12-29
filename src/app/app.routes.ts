@@ -3,6 +3,7 @@ import { BlankComponent } from './layouts/blank/blank.component';
 import { FullComponent } from './layouts/full/full.component';
 import { authGuard } from './guards/auth.guard';
 import { emailVerifiedGuard } from './guards/email-verified.guard';
+import { unsavedChangesGuard } from './guards/unsaved-changes.guard';
 
 export const routes: Routes = [
     {
@@ -43,6 +44,12 @@ export const routes: Routes = [
                 path: 'workouts/:id',
                 loadComponent: () =>
                     import('./pages/workout-detail/workout-detail.component').then((m) => m.WorkoutDetailComponent),
+            },
+            {
+                path: 'workouts/:id/edit',
+                loadComponent: () =>
+                    import('./pages/edit-workout/edit-workout.component').then((m) => m.EditWorkoutComponent),
+                canDeactivate: [unsavedChangesGuard],
             },
             {
                 path: 'extra',

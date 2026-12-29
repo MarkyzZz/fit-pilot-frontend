@@ -41,6 +41,7 @@ export class WorkoutBuilderComponent {
     private readonly workoutService = inject(WorkoutService);
     private readonly stepper = viewChild.required(MatStepper);
 
+    public readonly workoutId = input<number>();
     public readonly saveLabel = input.required<string>();
 
     public readonly saved = output<WorkoutResponse | undefined>();
@@ -65,9 +66,15 @@ export class WorkoutBuilderComponent {
             return;
         }
 
+        const workoutId = this.workoutId();
+        const request = this.draft.toRequest();
+        const save$ =
+            workoutId === undefined
+                ? this.workoutService.createWorkout(request)
+                : this.workoutService.updateWorkout(workoutId, request);
+
         this.isSaving.set(true);
-        this.workoutService
-            .createWorkout(this.draft.toRequest())
+        save$
             .pipe(finalize(() => this.isSaving.set(false)))
             .subscribe({
                 next: (response) => this.saved.emit(response.data),

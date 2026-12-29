@@ -2,14 +2,21 @@ import { computed, Injectable, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, Validators } from '@angular/forms';
 import { TRAINING_GOAL_PRESETS } from '@app/constants';
-import { ExerciseResponse, TrainingGoal, WorkoutExercise, WorkoutExerciseChanges, WorkoutRequest } from '@app/types';
+import {
+    ExerciseResponse,
+    TrainingGoal,
+    WorkoutExercise,
+    WorkoutExerciseChanges,
+    WorkoutRequest,
+    WorkoutResponse,
+} from '@app/types';
 
 /** Holds the state of a workout while it is being built. Provided per page, not as a singleton. */
 @Injectable()
 export class WorkoutDraftService {
     private readonly defaultGoal: TrainingGoal = 'muscle';
 
-    public readonly goal = signal<TrainingGoal>(this.defaultGoal);
+    public readonly goal = signal<TrainingGoal | null>(this.defaultGoal);
     public readonly exercises = signal<WorkoutExercise[]>([]);
     public readonly nameControl = new FormControl('', {
         nonNullable: true,
@@ -24,6 +31,7 @@ export class WorkoutDraftService {
     private readonly notesStatus = toSignal(this.notesControl.statusChanges, {
         initialValue: this.notesControl.status,
     });
+    private savedRequest = '';
     private readonly addedExerciseIds = computed(
         () => new Set(this.exercises().map((workoutExercise) => workoutExercise.exercise.id)),
     );
@@ -63,7 +71,7 @@ export class WorkoutDraftService {
             return;
         }
 
-        const { sets, reps, restSeconds } = TRAINING_GOAL_PRESETS[this.goal()];
+        const { sets, reps, restSeconds } = TRAINING_GOAL_PRESETS[this.goal() ?? this.defaultGoal];
 
         this.exercises.update((workoutExercises) => [...workoutExercises, { exercise, sets, reps, restSeconds }]);
     }
@@ -123,6 +131,31 @@ export class WorkoutDraftService {
                 rest_seconds: restSeconds,
             })),
         };
+    }
+
+    public load(workout: WorkoutResponse): void {
+        const defaultRestSeconds = TRAINING_GOAL_PRESETS[this.defaultGoal].restSeconds;
+
+        this.goal.set(null);
+        this.exercises.set(
+            workout.exercises.map(({ exercise, sets, reps, restSeconds }) => ({
+                exercise,
+                sets,
+                reps,
+                restSeconds: restSeconds ?? defaultRestSeconds,
+            })),
+        );
+        this.nameControl.reset(workout.name);
+        this.notesControl.reset(workout.notes ?? '');
+        this.markSaved();
+    }
+
+    public markSaved(): void {
+        this.savedRequest = JSON.stringify(this.toRequest());
+    }
+
+    public hasUnsavedChanges(): boolean {
+        return JSON.stringify(this.toRequest()) !== this.savedRequest;
     }
 
     public reset(): void {
