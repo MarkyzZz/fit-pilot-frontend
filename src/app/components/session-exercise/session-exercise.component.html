@@ -1,0 +1,67 @@
+<mat-card class="cardWithShadow">
+    <mat-card-content class="flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+            <fp-exercise-thumbnail
+                class="size-16 shrink-0"
+                [exercise]="item().exercise"
+            />
+            <div class="min-w-0 flex-1">
+                <h2 class="truncate text-base font-semibold">{{ item().exercise.name }}</h2>
+                <p class="truncate text-xs capitalize text-muted">{{ item().exercise | exerciseDetails }}</p>
+            </div>
+            <span class="shrink-0 rounded-full bg-light-primary px-3 py-1 text-xs font-semibold">
+                {{ item().sets | completedSetCount }} / {{ item().sets.length }} done
+            </span>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <caption class="sr-only">
+                    Sets for
+                    {{
+                        item().exercise.name
+                    }}
+                </caption>
+                <thead>
+                    <tr class="text-start text-xs text-muted">
+                        <th scope="col">Set</th>
+                        <th scope="col">Planned reps</th>
+                        <th scope="col">Reps</th>
+                        <th scope="col">Weight (kg)</th>
+                        <th scope="col">Done</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (set of item().sets; track set.id) {
+                        <tr
+                            fp-session-set-row
+                            [sessionId]="sessionId()"
+                            [set]="set"
+                            [exerciseName]="item().exercise.name"
+                            [readOnly]="readOnly()"
+                            (saved)="setSaved.emit($event)"
+                        ></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (!readOnly()) {
+            <button
+                mat-stroked-button
+                type="button"
+                class="self-start"
+                [disabled]="isAddingSet()"
+                disabledInteractive
+                (click)="addSet.emit(item().position)"
+            >
+                <i-tabler
+                    name="plus"
+                    class="size-4! flex!"
+                    aria-hidden="true"
+                ></i-tabler>
+                Add set
+            </button>
+        }
+    </mat-card-content>
+</mat-card>

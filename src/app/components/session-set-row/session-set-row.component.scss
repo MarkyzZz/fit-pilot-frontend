@@ -1,0 +1,15 @@
+:host {
+    th,
+    td {
+        padding: 0.5rem;
+        vertical-align: middle;
+    }
+}
+
+:host(.done) {
+    background-color: var(--mat-sys-surface-container);
+}
+
+.set-input {
+    width: 6.5rem;
+}
