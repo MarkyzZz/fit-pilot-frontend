@@ -120,6 +120,7 @@ export class WorkoutSessionComponent {
             next: ({ data }) => {
                 if (data) {
                     this.session.set(data);
+                    this.activeSessionService.set(data);
                 }
             },
             error: () =>

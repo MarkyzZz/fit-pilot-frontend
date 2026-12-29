@@ -15,13 +15,21 @@
                         id="active-session-banner-title"
                         class="text-sm font-semibold"
                     >
-                        Workout in progress
+                        @if (session.pausedAt) {
+                            Workout paused
+                        } @else {
+                            Workout in progress
+                        }
                     </h2>
                     <p class="flex items-center gap-2 text-sm">
                         <span class="truncate">{{ session.name }}</span>
                         <span aria-hidden="true">·</span>
                         <span class="sr-only">Elapsed time</span>
-                        <fp-elapsed-timer [startedAt]="session.startedAt" />
+                        <fp-elapsed-timer
+                            [startedAt]="session.startedAt"
+                            [pausedAt]="session.pausedAt"
+                            [pausedSeconds]="session.pausedSeconds"
+                        />
                     </p>
                 </div>
             </div>
