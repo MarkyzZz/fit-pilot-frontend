@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { MuscleListPipe } from '@app/pipes';
 import { WorkoutListItemResponse } from '@app/types';
 import { MaterialModule } from '@app/material.module';
-import { BodyMapPairComponent } from '../body-map-pair/body-map-pair.component';
+import { BodyMapPairComponent } from '@app/components';
 
 @Component({
     selector: 'fp-workout-card',
