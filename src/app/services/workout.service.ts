@@ -40,6 +40,10 @@ export class WorkoutService {
         });
     }
 
+    public getWorkout(id: number): Observable<ApiResponse<WorkoutResponse>> {
+        return this.http.get<ApiResponse<WorkoutResponse>>(`${environment.apiUrl}/api/workouts/${id}`);
+    }
+
     public createWorkout(request: CreateWorkoutRequest): Observable<ApiResponse<WorkoutResponse>> {
         return this.http.post<ApiResponse<WorkoutResponse>>(`${environment.apiUrl}/api/workouts`, request);
     }
