@@ -14,11 +14,10 @@ import { RouterLink } from '@angular/router';
 import { TablerIconComponent } from 'angular-tabler-icons';
 import { WorkoutCardComponent } from '@app/components';
 import { InViewportDirective } from '@app/directives';
+import { PerPage } from '@app/enums';
 import { WorkoutService } from '@app/services';
 import { PaginatedResponse, PaginationMeta, WorkoutListItemResponse } from '@app/types';
-import { MaterialModule } from '../../material.module';
-
-const WORKOUTS_PER_PAGE = 12;
+import { MaterialModule } from '@app/material.module';
 
 @Component({
     selector: 'fp-my-workouts',
@@ -33,7 +32,7 @@ export class MyWorkoutsComponent {
 
     public readonly pageResource = rxResource({
         params: () => ({ page: this.page() }),
-        stream: ({ params }) => this.workoutService.getWorkouts(params.page, WORKOUTS_PER_PAGE),
+        stream: ({ params }) => this.workoutService.getWorkouts(params.page, PerPage.Twelve),
     });
 
     /** Every workout loaded so far: each resolved page is appended to the previous ones. */
