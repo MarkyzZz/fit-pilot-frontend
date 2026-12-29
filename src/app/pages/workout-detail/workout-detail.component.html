@@ -76,39 +76,26 @@
                     </div>
                     <div class="stat-tile flex flex-col rounded-md p-2">
                         <dt class="order-2 text-xs">Sets</dt>
-                        <dd class="text-lg font-bold">{{ totalSets() }}</dd>
+                        <dd class="text-lg font-bold">{{ workout.exercises | totalSets }}</dd>
                     </div>
                     <div class="stat-tile flex flex-col rounded-md p-2">
                         <dt class="order-2 text-xs">Minutes</dt>
-                        <dd class="text-lg font-bold">~{{ estimatedMinutes() }}</dd>
+                        <dd class="text-lg font-bold">~{{ workout.exercises | estimatedMinutes }}</dd>
                     </div>
                 </dl>
 
-                <div
-                    class="body-stage flex justify-center gap-4 rounded-md py-4"
-                    inert
-                    aria-hidden="true"
-                >
-                    <fp-body-map
-                        class="block h-44 w-22"
-                        view="front"
-                        [selectedMuscles]="workout.muscleGroups"
-                        [secondaryMuscles]="workout.secondaryMuscleGroups"
-                    />
-                    <fp-body-map
-                        class="block h-44 w-22"
-                        view="back"
-                        [selectedMuscles]="workout.muscleGroups"
-                        [secondaryMuscles]="workout.secondaryMuscleGroups"
-                    />
-                </div>
+                <fp-body-map-pair
+                    class="body-stage rounded-md py-4"
+                    [selectedMuscles]="workout.muscleGroups"
+                    [secondaryMuscles]="workout.secondaryMuscleGroups"
+                />
                 <ul class="flex flex-col gap-1 text-sm">
                     <li class="flex items-center gap-2">
                         <span
                             class="legend-swatch legend-swatch--primary"
                             aria-hidden="true"
                         ></span>
-                        <span><span class="sr-only">Primary: </span>{{ workout.muscleGroups | muscleList }}</span>
+                        <span class="sr-only">Primary:</span> {{ workout.muscleGroups | muscleList }}
                     </li>
                     @if (workout.secondaryMuscleGroups.length > 0) {
                         <li class="flex items-center gap-2">
@@ -116,10 +103,7 @@
                                 class="legend-swatch legend-swatch--secondary"
                                 aria-hidden="true"
                             ></span>
-                            <span
-                                ><span class="sr-only">Secondary: </span
-                                >{{ workout.secondaryMuscleGroups | muscleList }}</span
-                            >
+                            <span class="sr-only">Secondary:</span> {{ workout.secondaryMuscleGroups | muscleList }}
                         </li>
                     }
                 </ul>
@@ -164,7 +148,7 @@
             >
         </mat-card-content>
     </mat-card>
-} @else if (hasError()) {
+} @else if (workoutResource.error()) {
     <mat-card
         class="cardWithShadow"
         role="alert"

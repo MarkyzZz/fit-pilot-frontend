@@ -2,3 +2,19 @@
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+.legend-swatch {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 9999px;
+
+    &--primary {
+        background: var(--primary-color);
+    }
+
+    &--secondary {
+        background: color-mix(in srgb, var(--primary-color) 40%, transparent);
+    }
+}
