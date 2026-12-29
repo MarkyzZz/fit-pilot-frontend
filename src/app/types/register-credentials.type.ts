@@ -4,4 +4,4 @@ export type RegisterCredentials = {
     email: string;
     password: string;
     password_confirmation: string;
-}
+};

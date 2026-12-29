@@ -32,6 +32,10 @@
         stroke-width: 2.5;
     }
 
+    &--secondary path {
+        fill: color-mix(in srgb, var(--primary-color) 40%, transparent);
+    }
+
     &--selected path,
     &--selected:hover path {
         fill: var(--primary-color);

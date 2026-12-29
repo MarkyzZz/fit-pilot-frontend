@@ -1,0 +1,31 @@
+.body-thumb {
+    pointer-events: none;
+    background: color-mix(in srgb, var(--primary-color) 6%, transparent);
+}
+
+.workout-card {
+    transition:
+        box-shadow 150ms ease,
+        transform 150ms ease;
+
+    &:hover {
+        transform: translateY(-2px);
+    }
+
+    &:has(.stretched-link:focus-visible) {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
+    }
+}
+
+.stretched-link {
+    &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+    }
+
+    &:focus-visible {
+        outline: none;
+    }
+}

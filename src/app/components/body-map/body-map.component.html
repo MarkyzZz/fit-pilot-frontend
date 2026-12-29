@@ -11,6 +11,7 @@
             role="button"
             tabindex="0"
             [class.muscle--selected]="isSelected(region.muscle)"
+            [class.muscle--secondary]="isSecondary(region.muscle)"
             [attr.aria-pressed]="isSelected(region.muscle)"
             [attr.aria-label]="labels[region.muscle]"
             (click)="muscleToggle.emit(region.muscle)"

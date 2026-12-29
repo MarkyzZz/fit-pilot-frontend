@@ -1,0 +1,127 @@
+<div class="flex flex-col gap-6">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+            <h1
+                #heading
+                class="text-xl font-semibold outline-none"
+                tabindex="-1"
+            >
+                My workouts
+            </h1>
+            <p
+                class="text-sm text-muted"
+                aria-live="polite"
+            >
+                @if (pagination(); as pagination) {
+                    @if (pagination.total > 0) {
+                        Showing {{ workouts().length }} of {{ pagination.total }} workouts · newest first
+                    }
+                }
+            </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+            <ul
+                class="flex items-center gap-4 text-xs text-muted"
+                aria-label="Muscle map legend"
+            >
+                <li class="flex items-center gap-1.5">
+                    <span
+                        class="legend-swatch legend-swatch--primary"
+                        aria-hidden="true"
+                    ></span
+                    >Primary
+                </li>
+                <li class="flex items-center gap-1.5">
+                    <span
+                        class="legend-swatch legend-swatch--secondary"
+                        aria-hidden="true"
+                    ></span
+                    >Secondary
+                </li>
+            </ul>
+            <a
+                mat-flat-button
+                routerLink="/workouts/create"
+            >
+                <i-tabler
+                    name="plus"
+                    class="size-4! flex!"
+                    aria-hidden="true"
+                ></i-tabler>
+                Create workout
+            </a>
+        </div>
+    </div>
+
+    @if (workouts().length > 0) {
+        <ul
+            class="grid grid-cols-12 gap-6"
+            aria-label="Workouts"
+        >
+            @for (workout of workouts(); track workout.id) {
+                <li class="col-span-12 sm:col-span-6 lg:col-span-4 2xl:col-span-3">
+                    <fp-workout-card [workout]="workout" />
+                </li>
+            }
+        </ul>
+    }
+
+    @if (pageResource.isLoading()) {
+        <div class="flex justify-center py-8">
+            <mat-spinner
+                diameter="40"
+                aria-label="Loading workouts"
+            />
+        </div>
+    } @else if (hasError()) {
+        <mat-card
+            class="cardWithShadow"
+            role="alert"
+        >
+            <mat-card-content class="flex flex-col items-center gap-3 py-12 text-center">
+                <h2 class="text-base font-semibold">Couldn't load workouts</h2>
+                <p class="text-sm text-muted">Please check your connection and try again.</p>
+                <button
+                    mat-flat-button
+                    type="button"
+                    class="mt-2"
+                    (click)="pageResource.reload()"
+                >
+                    Try again
+                </button>
+            </mat-card-content>
+        </mat-card>
+    } @else if (pagination()?.total === 0) {
+        <mat-card class="cardWithShadow">
+            <mat-card-content class="flex flex-col items-center gap-3 py-12 text-center">
+                <i-tabler
+                    name="barbell"
+                    class="size-10! flex! text-muted"
+                    aria-hidden="true"
+                ></i-tabler>
+                <h2 class="text-base font-semibold">No workouts yet</h2>
+                <p class="text-sm text-muted">Create your first workout and it will show up here.</p>
+                <a
+                    mat-flat-button
+                    routerLink="/workouts/create"
+                    class="mt-2"
+                    >Create one</a
+                >
+            </mat-card-content>
+        </mat-card>
+    } @else if (canLoadMore()) {
+        <div
+            class="flex justify-center"
+            fpInViewport
+            (inViewport)="loadMore()"
+        >
+            <button
+                mat-stroked-button
+                type="button"
+                (click)="loadMore()"
+            >
+                Load more
+            </button>
+        </div>
+    }
+</div>
