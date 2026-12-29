@@ -20,7 +20,7 @@ export class WorkoutService {
     public getRecommendations(
         muscleGroups: MuscleGroup[],
         page: number,
-        perPage: number,
+        perPage: PerPage,
     ): Observable<PaginatedResponse<RecommendedExerciseResponse[]>> {
         const params = new HttpParams({
             fromObject: { 'muscle_groups[]': muscleGroups, page, per_page: perPage },

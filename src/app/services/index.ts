@@ -4,4 +4,5 @@ export * from './exercise.service';
 export * from './nav.service';
 export * from './user-storage.service';
 export * from './workout.service';
-export * from './workout-builder.service';
+export * from './workout-draft.service';
+export * from './exercise-recommendations.service';
