@@ -23,12 +23,9 @@
                 <p class="text-sm text-muted">Created {{ workout.createdAt | date: 'd MMM y' }}</p>
             </div>
             <div class="flex gap-2">
-                <button
+                <a
                     mat-stroked-button
-                    type="button"
-                    disabled
-                    disabledInteractive
-                    matTooltip="Coming soon"
+                    [routerLink]="['/workouts', workout.id, 'edit']"
                 >
                     <i-tabler
                         name="pencil"
@@ -36,7 +33,7 @@
                         aria-hidden="true"
                     ></i-tabler>
                     Edit
-                </button>
+                </a>
                 <button
                     mat-stroked-button
                     type="button"
