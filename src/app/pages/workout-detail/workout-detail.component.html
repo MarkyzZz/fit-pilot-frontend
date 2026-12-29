@@ -22,20 +22,37 @@
                 </h1>
                 <p class="text-sm text-muted">Created {{ workout.createdAt | date: 'd MMM y' }}</p>
             </div>
-            <button
-                mat-stroked-button
-                type="button"
-                disabled
-                disabledInteractive
-                matTooltip="Coming soon"
-            >
-                <i-tabler
-                    name="pencil"
-                    class="size-4! flex!"
-                    aria-hidden="true"
-                ></i-tabler>
-                Edit
-            </button>
+            <div class="flex gap-2">
+                <button
+                    mat-stroked-button
+                    type="button"
+                    disabled
+                    disabledInteractive
+                    matTooltip="Coming soon"
+                >
+                    <i-tabler
+                        name="pencil"
+                        class="size-4! flex!"
+                        aria-hidden="true"
+                    ></i-tabler>
+                    Edit
+                </button>
+                <button
+                    mat-stroked-button
+                    type="button"
+                    class="delete-button"
+                    [disabled]="isDeleting()"
+                    disabledInteractive
+                    (click)="confirmDelete(workout)"
+                >
+                    <i-tabler
+                        name="trash"
+                        class="size-4! flex!"
+                        aria-hidden="true"
+                    ></i-tabler>
+                    Delete
+                </button>
+            </div>
         </div>
 
         <div class="grid grid-cols-12 gap-6">

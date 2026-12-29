@@ -47,4 +47,8 @@ export class WorkoutService {
     public createWorkout(request: CreateWorkoutRequest): Observable<ApiResponse<WorkoutResponse>> {
         return this.http.post<ApiResponse<WorkoutResponse>>(`${environment.apiUrl}/api/workouts`, request);
     }
+
+    public deleteWorkout(id: number): Observable<void> {
+        return this.http.delete<void>(`${environment.apiUrl}/api/workouts/${id}`);
+    }
 }

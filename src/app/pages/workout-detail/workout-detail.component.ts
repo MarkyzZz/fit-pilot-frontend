@@ -6,16 +6,21 @@ import {
     inject,
     input,
     numberAttribute,
+    signal,
     viewChild,
 } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { RouterLink } from '@angular/router';
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router, RouterLink } from '@angular/router';
 import { TablerIconComponent } from 'angular-tabler-icons';
-import { WorkoutExerciseSummaryComponent, WorkoutSummaryComponent } from '@app/components';
+import { filter, finalize } from 'rxjs';
+import { ConfirmDialogComponent, WorkoutExerciseSummaryComponent, WorkoutSummaryComponent } from '@app/components';
 import { MaterialModule } from '@app/material.module';
 import { WorkoutService } from '@app/services';
+import { ConfirmDialogData, WorkoutResponse } from '@app/types';
 
 @Component({
     selector: 'fp-workout-detail',
@@ -32,9 +37,13 @@ import { WorkoutService } from '@app/services';
 })
 export class WorkoutDetailComponent {
     private readonly workoutService = inject(WorkoutService);
+    private readonly dialog = inject(MatDialog);
+    private readonly router = inject(Router);
+    private readonly snackBar = inject(MatSnackBar);
     private readonly heading = viewChild<ElementRef<HTMLElement>>('heading');
 
     public readonly id = input.required({ transform: numberAttribute });
+    public readonly isDeleting = signal(false);
 
     private readonly hasValidId = computed(() => Number.isInteger(this.id()) && this.id() > 0);
 
@@ -58,5 +67,37 @@ export class WorkoutDetailComponent {
 
     public constructor() {
         afterRenderEffect(() => this.heading()?.nativeElement.focus());
+    }
+
+    public confirmDelete(workout: WorkoutResponse): void {
+        this.dialog
+            .open<ConfirmDialogComponent, ConfirmDialogData, boolean>(ConfirmDialogComponent, {
+                data: {
+                    title: `Delete "${workout.name}"?`,
+                    message: 'It will be removed from My workouts.',
+                    confirmLabel: 'Delete',
+                    destructive: true,
+                },
+            })
+            .afterClosed()
+            .pipe(filter(Boolean))
+            .subscribe(() => this.delete(workout));
+    }
+
+    private delete(workout: WorkoutResponse): void {
+        this.isDeleting.set(true);
+        this.workoutService
+            .deleteWorkout(workout.id)
+            .pipe(finalize(() => this.isDeleting.set(false)))
+            .subscribe({
+                next: () => {
+                    void this.router.navigate(['/workouts']);
+                    this.snackBar.open(`"${workout.name}" deleted`, 'Close', { duration: 4000 });
+                },
+                error: () =>
+                    this.snackBar.open('Could not delete the workout. Please try again.', 'Close', {
+                        duration: 6000,
+                    }),
+            });
     }
 }
