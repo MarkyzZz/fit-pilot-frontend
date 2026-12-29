@@ -1,9 +1,7 @@
 import { Routes } from '@angular/router';
 import { BlankComponent } from './layouts/blank/blank.component';
 import { FullComponent } from './layouts/full/full.component';
-import { authGuard } from './guards/auth.guard';
-import { emailVerifiedGuard } from './guards/email-verified.guard';
-import { unsavedChangesGuard } from './guards/unsaved-changes.guard';
+import { authGuard, emailVerifiedGuard, unsavedChangesGuard } from '@app/guards';
 
 export const routes: Routes = [
     {
