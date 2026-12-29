@@ -17,7 +17,8 @@ import { tap } from 'rxjs';
 import { WorkoutBuilderComponent } from '@app/components';
 import { MaterialModule } from '@app/material.module';
 import { ExerciseRecommendationsService, WorkoutDraftService, WorkoutService } from '@app/services';
-import { HasUnsavedChanges, WorkoutResponse } from '@app/types';
+import { HasUnsavedChanges } from '@app/interfaces';
+import { WorkoutResponse } from '@app/types';
 
 @Component({
     selector: 'fp-edit-workout',

@@ -25,4 +25,3 @@ export * from './workout-response.type';
 export * from './workout-list-item-response.type';
 export * from './validation-error-response.type';
 export * from './confirm-dialog-data.type';
-export * from './has-unsaved-changes.type';

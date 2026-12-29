@@ -3,7 +3,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { CanDeactivateFn } from '@angular/router';
 import { map } from 'rxjs';
 import { ConfirmDialogComponent } from '@app/components';
-import { ConfirmDialogData, HasUnsavedChanges } from '@app/types';
+import { HasUnsavedChanges } from '@app/interfaces';
+import { ConfirmDialogData } from '@app/types';
 
 export const unsavedChangesGuard: CanDeactivateFn<HasUnsavedChanges> = (component) => {
     if (!component.hasUnsavedChanges()) {
