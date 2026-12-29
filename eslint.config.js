@@ -103,6 +103,12 @@ module.exports = tseslint.config(
         },
     },
     {
+        files: ['**/*.interface.ts'],
+        rules: {
+            '@typescript-eslint/consistent-type-definitions': ['warn', 'interface'],
+        },
+    },
+    {
         files: ['**/*.html'],
         extends: [...angular.configs.templateRecommended, ...angular.configs.templateAccessibility],
         rules: {
