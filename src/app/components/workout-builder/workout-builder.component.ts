@@ -12,11 +12,11 @@ import { MaterialModule } from '@app/material.module';
 import { EstimatedMinutesPipe, MuscleLabelPipe, TotalSetsPipe } from '@app/pipes';
 import { ExerciseRecommendationsService, WorkoutDraftService, WorkoutService } from '@app/services';
 import { BodyView, ValidationErrorResponse, WorkoutResponse } from '@app/types';
-import { BodyMapComponent } from '../body-map/body-map.component';
-import { ExerciseMediaComponent } from '../exercise-media/exercise-media.component';
-import { MuscleChipListComponent } from '../muscle-chip-list/muscle-chip-list.component';
-import { TrainingGoalPickerComponent } from '../training-goal-picker/training-goal-picker.component';
-import { WorkoutExerciseItemComponent } from '../workout-exercise-item/workout-exercise-item.component';
+import { BodyMapComponent } from '@app/components/body-map/body-map.component';
+import { ExerciseMediaComponent } from '@app/components/exercise-media/exercise-media.component';
+import { MuscleChipListComponent } from '@app/components/muscle-chip-list/muscle-chip-list.component';
+import { TrainingGoalPickerComponent } from '@app/components/training-goal-picker/training-goal-picker.component';
+import { WorkoutExerciseItemComponent } from '@app/components/workout-exercise-item/workout-exercise-item.component';
 
 @Component({
     selector: 'fp-workout-builder',
