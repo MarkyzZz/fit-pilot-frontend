@@ -56,7 +56,7 @@ export class CreateWorkoutComponent {
     }
 
     public save(): void {
-        this.builder.save((workout) => {
+        this.builder.save().subscribe((workout) => {
             this.stepper().reset();
             this.showSavedMessage(workout);
         });

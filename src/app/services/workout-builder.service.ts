@@ -3,7 +3,7 @@ import { computed, inject, Injectable, linkedSignal, signal } from '@angular/cor
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { finalize } from 'rxjs';
+import { catchError, EMPTY, finalize, map, Observable, tap } from 'rxjs';
 import { MUSCLE_GROUP_LABELS, TRAINING_GOAL_PRESETS } from '@app/constants';
 import {
     ExerciseResponse,
@@ -159,17 +159,18 @@ export class WorkoutBuilderService {
         return MUSCLE_GROUP_LABELS[muscle];
     }
 
-    /** Sends the workout to the API. Calls onSaved after the builder has been reset. */
-    public save(onSaved: (workout: WorkoutResponse | undefined) => void): void {
+    /** Sends the workout to the API. Emits the saved workout after the builder has been reset. */
+    public save(): Observable<WorkoutResponse | undefined> {
         if (!this.canSave() || this.isSaving()) {
             this.nameControl.markAsTouched();
-            return;
+            return EMPTY;
         }
 
         const name = this.nameControl.value.trim();
 
         this.isSaving.set(true);
-        this.workoutService
+
+        return this.workoutService
             .createWorkout({
                 name,
                 exercises: this.workoutExercises().map(({ exercise, sets, reps, restSeconds }) => ({
@@ -179,14 +180,16 @@ export class WorkoutBuilderService {
                     rest_seconds: restSeconds,
                 })),
             })
-            .pipe(finalize(() => this.isSaving.set(false)))
-            .subscribe({
-                next: (response) => {
-                    this.reset();
-                    onSaved(response.data);
-                },
-                error: (error: unknown) => this.handleSaveError(error),
-            });
+            .pipe(
+                map((response) => response.data),
+                tap(() => this.reset()),
+                catchError((error: unknown) => {
+                    this.handleSaveError(error);
+
+                    return EMPTY;
+                }),
+                finalize(() => this.isSaving.set(false)),
+            );
     }
 
     private handleSaveError(error: unknown): void {
