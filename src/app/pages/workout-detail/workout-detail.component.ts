@@ -19,7 +19,7 @@ import { TablerIconComponent } from 'angular-tabler-icons';
 import { filter, finalize } from 'rxjs';
 import { ConfirmDialogComponent, WorkoutExerciseSummaryComponent, WorkoutSummaryComponent } from '@app/components';
 import { MaterialModule } from '@app/material.module';
-import { WorkoutService } from '@app/services';
+import { WorkoutService, WorkoutSessionService } from '@app/services';
 import { ConfirmDialogData, WorkoutResponse } from '@app/types';
 
 @Component({
@@ -37,6 +37,7 @@ import { ConfirmDialogData, WorkoutResponse } from '@app/types';
 })
 export class WorkoutDetailComponent {
     private readonly workoutService = inject(WorkoutService);
+    private readonly workoutSessionService = inject(WorkoutSessionService);
     private readonly dialog = inject(MatDialog);
     private readonly router = inject(Router);
     private readonly snackBar = inject(MatSnackBar);
@@ -44,6 +45,7 @@ export class WorkoutDetailComponent {
 
     public readonly id = input.required({ transform: numberAttribute });
     public readonly isDeleting = signal(false);
+    public readonly isStarting = signal(false);
 
     private readonly hasValidId = computed(() => Number.isInteger(this.id()) && this.id() > 0);
 
@@ -67,6 +69,28 @@ export class WorkoutDetailComponent {
 
     public constructor() {
         afterRenderEffect(() => this.heading()?.nativeElement.focus());
+    }
+
+    public start(workout: WorkoutResponse): void {
+        this.isStarting.set(true);
+        this.workoutSessionService
+            .start(workout.id)
+            .pipe(finalize(() => this.isStarting.set(false)))
+            .subscribe({
+                next: ({ data }) => {
+                    if (data) {
+                        void this.router.navigate(['/workout-sessions', data.id]);
+                    }
+                },
+                error: (error: unknown) =>
+                    this.snackBar.open(
+                        error instanceof HttpErrorResponse && error.status === HttpStatusCode.Conflict
+                            ? 'You already have a workout in progress. Finish or cancel it first.'
+                            : 'Could not start the workout. Please try again.',
+                        'Close',
+                        { duration: 6000 },
+                    ),
+            });
     }
 
     public confirmDelete(workout: WorkoutResponse): void {
