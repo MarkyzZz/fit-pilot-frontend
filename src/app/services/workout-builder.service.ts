@@ -3,6 +3,7 @@ import { computed, inject, Injectable, linkedSignal, signal } from '@angular/cor
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import { MUSCLE_GROUP_LABELS, TRAINING_GOAL_PRESETS } from '@app/constants';
 import {
@@ -23,6 +24,7 @@ export const RECOMMENDATIONS_PAGE_SIZE = 12;
 /** Holds the state of a workout while it is being built. Provided per page, not as a singleton. */
 @Injectable()
 export class WorkoutBuilderService {
+    private readonly router = inject(Router);
     private readonly snackBar = inject(MatSnackBar);
     private readonly workoutService = inject(WorkoutService);
 
@@ -192,13 +194,25 @@ export class WorkoutBuilderService {
             })
             .pipe(finalize(() => this.isSaving.set(false)))
             .subscribe({
-                next: () => {
-                    this.snackBar.open(`"${name}" saved`, 'Close', { duration: 4000 });
+                next: (response) => {
+                    this.showSavedMessage(name, response.data?.id);
                     this.reset();
                     onSaved();
                 },
                 error: (error: unknown) => this.handleSaveError(error),
             });
+    }
+
+    private showSavedMessage(name: string, workoutId: number | undefined): void {
+        if (workoutId === undefined) {
+            this.snackBar.open(`"${name}" saved`, 'Close', { duration: 4000 });
+            return;
+        }
+
+        this.snackBar
+            .open(`"${name}" saved`, 'View', { duration: 6000 })
+            .onAction()
+            .subscribe(() => void this.router.navigate(['/workouts', workoutId]));
     }
 
     private handleSaveError(error: unknown): void {
