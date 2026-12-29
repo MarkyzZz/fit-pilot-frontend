@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import { ExerciseDetailsPipe, RestTimePipe } from '@app/pipes';
 import { WorkoutExerciseResponse } from '@app/types';
-import { ExerciseThumbnailComponent } from '../exercise-thumbnail/exercise-thumbnail.component';
+import { ExerciseThumbnailComponent } from '@app/components/exercise-thumbnail/exercise-thumbnail.component';
 
 @Component({
     selector: 'fp-workout-exercise-summary',

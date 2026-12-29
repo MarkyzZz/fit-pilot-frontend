@@ -1,4 +1,4 @@
-import { ExerciseLevel } from './exercise-level.type';
+import { ExerciseLevel } from '@app/types/exercise-level.type';
 
 export type ExerciseResponse = {
     id: number;

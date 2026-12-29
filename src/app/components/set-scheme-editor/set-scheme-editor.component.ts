@@ -2,7 +2,7 @@ import { Component, computed, input, output, signal } from '@angular/core';
 import { TablerIconComponent } from 'angular-tabler-icons';
 import { RestTimePipe } from '@app/pipes';
 import { WorkoutExercise, WorkoutExerciseChanges } from '@app/types';
-import { NumberStepperComponent } from '../number-stepper/number-stepper.component';
+import { NumberStepperComponent } from '@app/components/number-stepper/number-stepper.component';
 
 @Component({
     selector: 'fp-set-scheme-editor',

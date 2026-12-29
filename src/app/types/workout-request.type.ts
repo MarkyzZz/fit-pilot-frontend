@@ -1,4 +1,4 @@
-import { WorkoutExerciseRequest } from './workout-exercise-request.type';
+import { WorkoutExerciseRequest } from '@app/types/workout-exercise-request.type';
 
 export type WorkoutRequest = {
     name: string;

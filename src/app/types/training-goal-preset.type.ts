@@ -1,4 +1,4 @@
-import { TrainingGoal } from './training-goal.type';
+import { TrainingGoal } from '@app/types/training-goal.type';
 
 export type TrainingGoalPreset = {
     goal: TrainingGoal;

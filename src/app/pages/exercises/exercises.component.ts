@@ -1,10 +1,10 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl } from '@angular/forms';
-import { ExerciseListComponent } from '../../components/exercise-list/exercise-list.component';
-import { ExercisesFilterComponent } from '../../components/exercises-filter/exercises-filter.component';
-import { ExerciseService } from '../../services/exercise.service';
-import { ExerciseLevel, ExerciseResponse } from '../../types';
+import { ExerciseListComponent } from '@app/components/exercise-list/exercise-list.component';
+import { ExercisesFilterComponent } from '@app/components/exercises-filter/exercises-filter.component';
+import { ExerciseService } from '@app/services/exercise.service';
+import { ExerciseLevel, ExerciseResponse } from '@app/types';
 
 @Component({
     selector: 'fp-exercises',

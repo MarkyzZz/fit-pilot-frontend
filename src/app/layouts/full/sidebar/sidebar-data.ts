@@ -1,4 +1,4 @@
-import { NavItem } from './nav-item/nav-item';
+import { NavItem } from '@app/layouts/full/sidebar/nav-item/nav-item';
 
 export const navItems: NavItem[] = [
     {

@@ -1,13 +1,13 @@
 import { Routes } from '@angular/router';
 
 // ui
-import { AppBadgeComponent } from './badge/badge.component';
-import { AppChipsComponent } from './chips/chips.component';
-import { AppListsComponent } from './lists/lists.component';
-import { AppMenuComponent } from './menu/menu.component';
-import { AppTooltipsComponent } from './tooltips/tooltips.component';
-import { AppFormsComponent } from './forms/forms.component';
-import { AppTablesComponent } from './tables/tables.component';
+import { AppBadgeComponent } from '@app/pages/ui-components/badge/badge.component';
+import { AppChipsComponent } from '@app/pages/ui-components/chips/chips.component';
+import { AppListsComponent } from '@app/pages/ui-components/lists/lists.component';
+import { AppMenuComponent } from '@app/pages/ui-components/menu/menu.component';
+import { AppTooltipsComponent } from '@app/pages/ui-components/tooltips/tooltips.component';
+import { AppFormsComponent } from '@app/pages/ui-components/forms/forms.component';
+import { AppTablesComponent } from '@app/pages/ui-components/tables/tables.component';
 
 export const UiComponentsRoutes: Routes = [
   {

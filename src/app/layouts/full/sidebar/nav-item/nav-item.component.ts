@@ -8,7 +8,7 @@ import {
     EventEmitter,
     ChangeDetectionStrategy,
 } from '@angular/core';
-import { NavItem } from './nav-item';
+import { NavItem } from '@app/layouts/full/sidebar/nav-item/nav-item';
 import { Router } from '@angular/router';
 import { animate, state, style, transition, trigger } from '@angular/animations';
 import { TranslateModule } from '@ngx-translate/core';

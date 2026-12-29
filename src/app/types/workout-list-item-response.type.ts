@@ -1,4 +1,4 @@
-import { MuscleGroup } from './muscle-group.type';
+import { MuscleGroup } from '@app/types/muscle-group.type';
 
 export type WorkoutListItemResponse = {
     id: number;

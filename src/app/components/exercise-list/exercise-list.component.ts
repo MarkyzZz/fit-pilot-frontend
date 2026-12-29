@@ -1,7 +1,7 @@
 import { Component, input, output } from '@angular/core';
 import { TablerIconComponent } from 'angular-tabler-icons';
-import { MaterialModule } from '../../material.module';
-import { ExerciseLevel, ExerciseResponse } from '../../types';
+import { MaterialModule } from '@app/material.module';
+import { ExerciseLevel, ExerciseResponse } from '@app/types';
 
 @Component({
     selector: 'fp-exercise-list',

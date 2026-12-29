@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { User } from '../interfaces';
+import { User } from '@app/interfaces';
 
 const USER_STORAGE_KEY = 'auth_user';
 

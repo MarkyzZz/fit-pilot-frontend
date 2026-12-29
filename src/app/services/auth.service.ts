@@ -1,10 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { finalize, Observable, switchMap, tap } from 'rxjs';
-import { LoginCredentials, User } from '../interfaces';
+import { LoginCredentials, User } from '@app/interfaces';
 import { environment } from '@environments/environment';
-import { ApiResponse, RegisterCredentials } from '../types';
-import { UserStorageService } from './user-storage.service';
+import { ApiResponse, RegisterCredentials } from '@app/types';
+import { UserStorageService } from '@app/services/user-storage.service';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {

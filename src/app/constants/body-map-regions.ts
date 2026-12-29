@@ -1,5 +1,5 @@
 import { BodyMapRegion } from '@app/types';
-import { ellipsePath, roundedRectPath } from './svg-shapes';
+import { ellipsePath, roundedRectPath } from '@app/constants/svg-shapes';
 
 /** Neutral body outline shared by the front and back view (viewBox 0 0 200 400). */
 export const BODY_SILHOUETTE_PATHS: string[] = [
