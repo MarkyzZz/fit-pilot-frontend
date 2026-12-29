@@ -3,8 +3,8 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { MatChipListboxChange, MatChipsModule } from '@angular/material/chips';
 import { MatSelectChange } from '@angular/material/select';
 import { TablerIconComponent } from 'angular-tabler-icons';
-import { MaterialModule } from '../../material.module';
-import { ExerciseLevel, FilterOption } from '../../types';
+import { MaterialModule } from '@app/material.module';
+import { ExerciseLevel, FilterOption } from '@app/types';
 
 @Component({
     selector: 'fp-exercises-filter',

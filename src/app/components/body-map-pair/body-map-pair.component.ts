@@ -1,6 +1,6 @@
 import { Component, input } from '@angular/core';
 import { MuscleGroup } from '@app/types';
-import { BodyMapComponent } from '../body-map/body-map.component';
+import { BodyMapComponent } from '@app/components/body-map/body-map.component';
 
 @Component({
     selector: 'fp-body-map-pair',

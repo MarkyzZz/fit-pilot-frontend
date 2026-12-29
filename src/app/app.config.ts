@@ -1,7 +1,7 @@
 import { ApplicationConfig, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
 import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
-import { sanctumInterceptor } from './interceptors/sanctum.interceptor';
-import { routes } from './app.routes';
+import { sanctumInterceptor } from '@app/interceptors/sanctum.interceptor';
+import { routes } from '@app/app.routes';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideClientHydration, withNoIncrementalHydration } from '@angular/platform-browser';
@@ -16,7 +16,7 @@ import * as TablerIcons from 'angular-tabler-icons/icons';
 import { NgScrollbarModule } from 'ngx-scrollbar';
 
 //Import all material modules
-import { MaterialModule } from './material.module';
+import { MaterialModule } from '@app/material.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 export const appConfig: ApplicationConfig = {

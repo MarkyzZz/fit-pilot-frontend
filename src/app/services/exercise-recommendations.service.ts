@@ -2,7 +2,7 @@ import { computed, inject, Injectable, linkedSignal, signal } from '@angular/cor
 import { rxResource } from '@angular/core/rxjs-interop';
 import { PerPage } from '@app/enums';
 import { MuscleGroup, RecommendedExerciseResponse } from '@app/types';
-import { WorkoutService } from './workout.service';
+import { WorkoutService } from '@app/services/workout.service';
 
 /** Recommends exercises for the selected muscles, page by page. Provided per page, not as a singleton. */
 @Injectable()

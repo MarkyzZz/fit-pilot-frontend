@@ -2,7 +2,7 @@ import { Component, input, output } from '@angular/core';
 import { TablerIconComponent } from 'angular-tabler-icons';
 import { MaterialModule } from '@app/material.module';
 import { WorkoutExercise, WorkoutExerciseChanges } from '@app/types';
-import { SetSchemeEditorComponent } from '../set-scheme-editor/set-scheme-editor.component';
+import { SetSchemeEditorComponent } from '@app/components/set-scheme-editor/set-scheme-editor.component';
 
 @Component({
     selector: 'fp-workout-exercise-item',

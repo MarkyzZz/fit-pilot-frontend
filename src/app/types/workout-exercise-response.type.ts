@@ -1,4 +1,4 @@
-import { ExerciseResponse } from './exercise-response.type';
+import { ExerciseResponse } from '@app/types/exercise-response.type';
 
 export type WorkoutExerciseResponse = {
     id: number;

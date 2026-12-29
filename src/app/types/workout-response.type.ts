@@ -1,5 +1,5 @@
-import { MuscleGroup } from './muscle-group.type';
-import { WorkoutExerciseResponse } from './workout-exercise-response.type';
+import { MuscleGroup } from '@app/types/muscle-group.type';
+import { WorkoutExerciseResponse } from '@app/types/workout-exercise-response.type';
 
 export type WorkoutResponse = {
     id: number;

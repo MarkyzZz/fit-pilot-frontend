@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
-import { BlankComponent } from './layouts/blank/blank.component';
-import { FullComponent } from './layouts/full/full.component';
+import { BlankComponent } from '@app/layouts/blank/blank.component';
+import { FullComponent } from '@app/layouts/full/full.component';
 import { authGuard, emailVerifiedGuard, unsavedChangesGuard } from '@app/guards';
 
 export const routes: Routes = [
@@ -16,42 +16,42 @@ export const routes: Routes = [
             },
             {
                 path: 'dashboard',
-                loadChildren: () => import('./pages/pages.routes').then((m) => m.PagesRoutes),
+                loadChildren: () => import('@app/pages/pages.routes').then((m) => m.PagesRoutes),
             },
             {
                 path: 'ui-components',
                 loadChildren: () =>
-                    import('./pages/ui-components/ui-components.routes').then((m) => m.UiComponentsRoutes),
+                    import('@app/pages/ui-components/ui-components.routes').then((m) => m.UiComponentsRoutes),
             },
             {
                 path: 'exercises',
                 loadComponent: () =>
-                    import('./pages/exercises/exercises.component').then((m) => m.ExercisesComponent),
+                    import('@app/pages/exercises/exercises.component').then((m) => m.ExercisesComponent),
             },
             {
                 path: 'workouts',
                 loadComponent: () =>
-                    import('./pages/my-workouts/my-workouts.component').then((m) => m.MyWorkoutsComponent),
+                    import('@app/pages/my-workouts/my-workouts.component').then((m) => m.MyWorkoutsComponent),
             },
             {
                 path: 'workouts/create',
                 loadComponent: () =>
-                    import('./pages/create-workout/create-workout.component').then((m) => m.CreateWorkoutComponent),
+                    import('@app/pages/create-workout/create-workout.component').then((m) => m.CreateWorkoutComponent),
             },
             {
                 path: 'workouts/:id',
                 loadComponent: () =>
-                    import('./pages/workout-detail/workout-detail.component').then((m) => m.WorkoutDetailComponent),
+                    import('@app/pages/workout-detail/workout-detail.component').then((m) => m.WorkoutDetailComponent),
             },
             {
                 path: 'workouts/:id/edit',
                 loadComponent: () =>
-                    import('./pages/edit-workout/edit-workout.component').then((m) => m.EditWorkoutComponent),
+                    import('@app/pages/edit-workout/edit-workout.component').then((m) => m.EditWorkoutComponent),
                 canDeactivate: [unsavedChangesGuard],
             },
             {
                 path: 'extra',
-                loadChildren: () => import('./pages/extra/extra.routes').then((m) => m.ExtraRoutes),
+                loadChildren: () => import('@app/pages/extra/extra.routes').then((m) => m.ExtraRoutes),
             },
         ],
     },
@@ -62,7 +62,7 @@ export const routes: Routes = [
             {
                 path: 'authentication',
                 loadChildren: () =>
-                    import('./pages/authentication/authentication.routes').then((m) => m.AuthenticationRoutes),
+                    import('@app/pages/authentication/authentication.routes').then((m) => m.AuthenticationRoutes),
             },
         ],
     },
