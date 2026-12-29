@@ -21,7 +21,7 @@ import { filter, finalize, Observable, of } from 'rxjs';
 import { ConfirmDialogComponent, ElapsedTimerComponent, SessionExerciseComponent } from '@app/components';
 import { WorkoutSessionStatus } from '@app/enums';
 import { MaterialModule } from '@app/material.module';
-import { WorkoutSessionService } from '@app/services';
+import { ActiveSessionService, WorkoutSessionService } from '@app/services';
 import { ApiResponse, ConfirmDialogData, WorkoutSessionResponse, WorkoutSessionSetResponse } from '@app/types';
 
 @Component({
@@ -32,6 +32,7 @@ import { ApiResponse, ConfirmDialogData, WorkoutSessionResponse, WorkoutSessionS
 })
 export class WorkoutSessionComponent {
     private readonly workoutSessionService = inject(WorkoutSessionService);
+    private readonly activeSessionService = inject(ActiveSessionService);
     private readonly dialog = inject(MatDialog);
     private readonly router = inject(Router);
     private readonly snackBar = inject(MatSnackBar);
@@ -179,6 +180,7 @@ export class WorkoutSessionComponent {
         this.isClosing.set(true);
         request.pipe(finalize(() => this.isClosing.set(false))).subscribe({
             next: () => {
+                this.activeSessionService.clear();
                 void this.router.navigate(session.workoutId ? ['/workouts', session.workoutId] : ['/workouts']);
                 this.snackBar.open(successMessage, 'Close', { duration: 4000 });
             },
