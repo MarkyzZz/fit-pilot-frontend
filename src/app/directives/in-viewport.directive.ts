@@ -1,7 +1,9 @@
 import { afterNextRender, DestroyRef, Directive, ElementRef, inject, output } from '@angular/core';
 
 /** Emits when the host element scrolls into view, e.g. to load the next page of an infinite list. */
-@Directive({ selector: '[fpInViewport]' })
+@Directive({
+    selector: '[fpInViewport]',
+})
 export class InViewportDirective {
     public readonly inViewport = output();
 
