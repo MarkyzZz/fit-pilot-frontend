@@ -2,5 +2,6 @@
     class="object-cover"
     alt=""
     fill
-    [ngSrc]="source()"
+    sizes="(min-width: 640px) 80px, 64px"
+    [ngSrc]="exercise() | exerciseImage"
 />

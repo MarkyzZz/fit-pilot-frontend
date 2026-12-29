@@ -1,4 +1,4 @@
-export const EXERCISE_IMAGE_MOCKS: Record<string, string> = {
+export const EXERCISE_IMAGE_MOCKS: Partial<Record<string, string>> = {
     barbell: 'assets/images/exercises/mock/barbell.svg',
     dumbbell: 'assets/images/exercises/mock/dumbbell.svg',
     cable: 'assets/images/exercises/mock/cable.svg',

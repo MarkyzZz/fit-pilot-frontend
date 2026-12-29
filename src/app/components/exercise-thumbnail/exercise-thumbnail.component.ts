@@ -1,11 +1,11 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
-import { EXERCISE_IMAGE_MOCK_FALLBACK, EXERCISE_IMAGE_MOCKS } from '@app/constants';
+import { ExerciseImagePipe } from '@app/pipes';
 import { ExerciseResponse } from '@app/types';
 
 @Component({
     selector: 'fp-exercise-thumbnail',
-    imports: [NgOptimizedImage],
+    imports: [NgOptimizedImage, ExerciseImagePipe],
     templateUrl: './exercise-thumbnail.component.html',
     styleUrl: './exercise-thumbnail.component.scss',
     host: {
@@ -14,8 +14,4 @@ import { ExerciseResponse } from '@app/types';
 })
 export class ExerciseThumbnailComponent {
     public readonly exercise = input.required<ExerciseResponse>();
-
-    public readonly source = computed(
-        () => EXERCISE_IMAGE_MOCKS[this.exercise().equipment] ?? EXERCISE_IMAGE_MOCK_FALLBACK,
-    );
 }
