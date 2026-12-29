@@ -3,8 +3,8 @@ import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MuscleListPipe } from '@app/pipes';
 import { WorkoutListItemResponse } from '@app/types';
-import { MaterialModule } from '../../material.module';
-import { BodyMapComponent } from '../body-map/body-map.component';
+import { MaterialModule } from '@app/material.module';
+import { BodyMapComponent } from '@app/components';
 
 @Component({
     selector: 'fp-workout-card',
