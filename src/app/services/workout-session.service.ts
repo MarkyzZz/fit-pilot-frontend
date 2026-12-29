@@ -24,6 +24,10 @@ export class WorkoutSessionService {
         );
     }
 
+    public getActiveSession(): Observable<ApiResponse<WorkoutSessionResponse | null>> {
+        return this.http.get<ApiResponse<WorkoutSessionResponse | null>>(`${this.baseUrl}/active`);
+    }
+
     public getSession(id: number): Observable<ApiResponse<WorkoutSessionResponse>> {
         return this.http.get<ApiResponse<WorkoutSessionResponse>>(`${this.baseUrl}/${id}`);
     }

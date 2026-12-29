@@ -7,3 +7,4 @@ export * from './workout.service';
 export * from './workout-draft.service';
 export * from './exercise-recommendations.service';
 export * from './workout-session.service';
+export * from './active-session.service';
