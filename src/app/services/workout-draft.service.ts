@@ -2,13 +2,7 @@ import { computed, Injectable, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, Validators } from '@angular/forms';
 import { TRAINING_GOAL_PRESETS } from '@app/constants';
-import {
-    CreateWorkoutRequest,
-    ExerciseResponse,
-    TrainingGoal,
-    WorkoutExercise,
-    WorkoutExerciseChanges,
-} from '@app/types';
+import { ExerciseResponse, TrainingGoal, WorkoutExercise, WorkoutExerciseChanges, WorkoutRequest } from '@app/types';
 
 /** Holds the state of a workout while it is being built. Provided per page, not as a singleton. */
 @Injectable()
@@ -21,13 +15,22 @@ export class WorkoutDraftService {
         nonNullable: true,
         validators: [Validators.required, Validators.maxLength(60)],
     });
+    public readonly notesControl = new FormControl('', {
+        nonNullable: true,
+        validators: [Validators.maxLength(2000)],
+    });
 
     private readonly nameStatus = toSignal(this.nameControl.statusChanges, { initialValue: this.nameControl.status });
+    private readonly notesStatus = toSignal(this.notesControl.statusChanges, {
+        initialValue: this.notesControl.status,
+    });
     private readonly addedExerciseIds = computed(
         () => new Set(this.exercises().map((workoutExercise) => workoutExercise.exercise.id)),
     );
 
-    public readonly canSave = computed(() => this.exercises().length > 0 && this.nameStatus() === 'VALID');
+    public readonly canSave = computed(
+        () => this.exercises().length > 0 && this.nameStatus() === 'VALID' && this.notesStatus() === 'VALID',
+    );
 
     /** Applies the goal's sets, reps and rest to every exercise and to exercises added later. */
     public setGoal(goal: TrainingGoal): void {
@@ -95,14 +98,24 @@ export class WorkoutDraftService {
         );
     }
 
-    public setNameError(message: string): void {
-        this.nameControl.setErrors({ server: message });
-        this.nameControl.markAsTouched();
+    public setServerErrors(errors: Record<string, string[]>): void {
+        const fields = [
+            { message: errors['name']?.[0], control: this.nameControl },
+            { message: errors['notes']?.[0], control: this.notesControl },
+        ];
+
+        for (const { message, control } of fields) {
+            if (message) {
+                control.setErrors({ server: message });
+                control.markAsTouched();
+            }
+        }
     }
 
-    public toRequest(): CreateWorkoutRequest {
+    public toRequest(): WorkoutRequest {
         return {
             name: this.nameControl.value.trim(),
+            notes: this.notesControl.value.trim() || null,
             exercises: this.exercises().map(({ exercise, sets, reps, restSeconds }) => ({
                 exercise_id: exercise.id,
                 sets,
@@ -116,5 +129,6 @@ export class WorkoutDraftService {
         this.goal.set(this.defaultGoal);
         this.exercises.set([]);
         this.nameControl.reset();
+        this.notesControl.reset();
     }
 }

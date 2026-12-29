@@ -1,4 +1,4 @@
-export type CreateWorkoutExerciseRequest = {
+export type WorkoutExerciseRequest = {
     exercise_id: number;
     sets: number;
     reps: number;

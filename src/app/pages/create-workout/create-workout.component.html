@@ -183,6 +183,17 @@
                                 <mat-error>{{ draft.nameControl.getError('server') }}</mat-error>
                             }
                         </mat-form-field>
+                        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                            <mat-label>Notes (optional)</mat-label>
+                            <textarea
+                                matInput
+                                rows="3"
+                                maxlength="2000"
+                                placeholder="e.g. Warm up for 5 minutes first"
+                                [formControl]="draft.notesControl"
+                            ></textarea>
+                            <mat-error>{{ draft.notesControl.getError('server') }}</mat-error>
+                        </mat-form-field>
                         <ul class="flex flex-col gap-2 text-sm">
                             <li class="flex justify-between"><span>Exercises</span><strong>{{ draft.exercises().length }}</strong></li>
                             <li class="flex justify-between"><span>Total sets</span><strong>{{ draft.exercises() | totalSets }}</strong></li>

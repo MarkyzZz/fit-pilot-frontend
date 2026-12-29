@@ -99,10 +99,9 @@ export class CreateWorkoutComponent {
 
     private handleSaveError(error: unknown): void {
         const body = error instanceof HttpErrorResponse ? (error.error as ValidationErrorResponse | null) : null;
-        const nameError = body?.errors?.['name']?.[0];
 
-        if (error instanceof HttpErrorResponse && error.status === HttpStatusCode.UnprocessableEntity && nameError) {
-            this.draft.setNameError(nameError);
+        if (error instanceof HttpErrorResponse && error.status === HttpStatusCode.UnprocessableEntity && body?.errors) {
+            this.draft.setServerErrors(body.errors);
         }
 
         this.snackBar.open(body?.message ?? 'Could not save the workout. Please try again.', 'Close', {
