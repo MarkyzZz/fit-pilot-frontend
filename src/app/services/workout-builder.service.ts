@@ -3,7 +3,6 @@ import { computed, inject, Injectable, linkedSignal, signal } from '@angular/cor
 import { rxResource, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { Router } from '@angular/router';
 import { finalize } from 'rxjs';
 import { MUSCLE_GROUP_LABELS, TRAINING_GOAL_PRESETS } from '@app/constants';
 import {
@@ -14,17 +13,16 @@ import {
     ValidationErrorResponse,
     WorkoutExercise,
     WorkoutExerciseChanges,
+    WorkoutResponse,
 } from '@app/types';
 import { WorkoutService } from './workout.service';
 
-const SECONDS_PER_REP = 3;
 const DEFAULT_GOAL: TrainingGoal = 'muscle';
 export const RECOMMENDATIONS_PAGE_SIZE = 12;
 
 /** Holds the state of a workout while it is being built. Provided per page, not as a singleton. */
 @Injectable()
 export class WorkoutBuilderService {
-    private readonly router = inject(Router);
     private readonly snackBar = inject(MatSnackBar);
     private readonly workoutService = inject(WorkoutService);
 
@@ -64,17 +62,6 @@ export class WorkoutBuilderService {
     public readonly addedExerciseIds = computed(
         () => new Set(this.workoutExercises().map((workoutExercise) => workoutExercise.exercise.id)),
     );
-    public readonly totalSets = computed(() =>
-        this.workoutExercises().reduce((total, workoutExercise) => total + workoutExercise.sets, 0),
-    );
-    public readonly estimatedMinutes = computed(() => {
-        const seconds = this.workoutExercises().reduce(
-            (total, { sets, reps, restSeconds }) => total + sets * (reps * SECONDS_PER_REP + restSeconds),
-            0,
-        );
-
-        return Math.round(seconds / 60);
-    });
     public readonly canSave = computed(() => this.workoutExercises().length > 0 && this.nameStatus() === 'VALID');
 
     public setMuscles(muscles: MuscleGroup[]): void {
@@ -173,7 +160,7 @@ export class WorkoutBuilderService {
     }
 
     /** Sends the workout to the API. Calls onSaved after the builder has been reset. */
-    public save(onSaved: () => void): void {
+    public save(onSaved: (workout: WorkoutResponse | undefined) => void): void {
         if (!this.canSave() || this.isSaving()) {
             this.nameControl.markAsTouched();
             return;
@@ -195,24 +182,11 @@ export class WorkoutBuilderService {
             .pipe(finalize(() => this.isSaving.set(false)))
             .subscribe({
                 next: (response) => {
-                    this.showSavedMessage(name, response.data?.id);
                     this.reset();
-                    onSaved();
+                    onSaved(response.data);
                 },
                 error: (error: unknown) => this.handleSaveError(error),
             });
-    }
-
-    private showSavedMessage(name: string, workoutId: number | undefined): void {
-        if (workoutId === undefined) {
-            this.snackBar.open(`"${name}" saved`, 'Close', { duration: 4000 });
-            return;
-        }
-
-        this.snackBar
-            .open(`"${name}" saved`, 'View', { duration: 6000 })
-            .onAction()
-            .subscribe(() => void this.router.navigate(['/workouts', workoutId]));
     }
 
     private handleSaveError(error: unknown): void {

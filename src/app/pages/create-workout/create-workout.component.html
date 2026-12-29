@@ -3,7 +3,7 @@
         <h1 class="mb-1 text-xl font-semibold">Create workout</h1>
         <p class="mb-4 text-sm text-muted">Three quick steps: pick muscles, choose exercises, then fine-tune.</p>
 
-        <mat-stepper #stepper linear aria-label="Create workout steps">
+        <mat-stepper linear aria-label="Create workout steps">
             <!-- Step 1 -->
             <mat-step label="Target muscles" [completed]="builder.selectedMuscles().length > 0">
                 <div class="flex flex-col gap-6 pt-4 lg:flex-row lg:items-start">
@@ -185,8 +185,8 @@
                         </mat-form-field>
                         <ul class="flex flex-col gap-2 text-sm">
                             <li class="flex justify-between"><span>Exercises</span><strong>{{ builder.workoutExercises().length }}</strong></li>
-                            <li class="flex justify-between"><span>Total sets</span><strong>{{ builder.totalSets() }}</strong></li>
-                            <li class="flex justify-between"><span>Estimated time</span><strong>{{ builder.estimatedMinutes() }} min</strong></li>
+                            <li class="flex justify-between"><span>Total sets</span><strong>{{ builder.workoutExercises() | totalSets }}</strong></li>
+                            <li class="flex justify-between"><span>Estimated time</span><strong>{{ builder.workoutExercises() | estimatedMinutes }} min</strong></li>
                         </ul>
                         <div class="flex flex-wrap gap-2">
                             @for (muscle of builder.selectedMuscles(); track muscle) {
@@ -195,7 +195,7 @@
                         </div>
                         <div class="flex gap-3">
                             <button mat-stroked-button matStepperPrevious type="button">Back</button>
-                            <button mat-flat-button type="button" class="flex-1" [disabled]="!builder.canSave() || builder.isSaving()" (click)="save(stepper)">
+                            <button mat-flat-button type="button" class="flex-1" [disabled]="!builder.canSave() || builder.isSaving()" (click)="save()">
                                 {{ builder.isSaving() ? 'Saving…' : 'Save workout' }}
                             </button>
                         </div>
