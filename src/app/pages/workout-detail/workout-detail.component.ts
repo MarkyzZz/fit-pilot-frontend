@@ -72,6 +72,7 @@ export class WorkoutDetailComponent {
     public confirmDelete(workout: WorkoutResponse): void {
         this.dialog
             .open<ConfirmDialogComponent, ConfirmDialogData, boolean>(ConfirmDialogComponent, {
+                width: '400px',
                 data: {
                     title: `Delete "${workout.name}"?`,
                     message: 'It will be removed from My workouts.',
