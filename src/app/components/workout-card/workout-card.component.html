@@ -1,22 +1,9 @@
 <mat-card class="workout-card cardWithShadow relative h-full overflow-hidden">
-    <div
-        class="body-thumb flex justify-center gap-4 py-5"
-        inert
-        aria-hidden="true"
-    >
-        <fp-body-map
-            class="block h-44 w-22"
-            view="front"
-            [selectedMuscles]="workout().muscleGroups"
-            [secondaryMuscles]="workout().secondaryMuscleGroups"
-        />
-        <fp-body-map
-            class="block h-44 w-22"
-            view="back"
-            [selectedMuscles]="workout().muscleGroups"
-            [secondaryMuscles]="workout().secondaryMuscleGroups"
-        />
-    </div>
+    <fp-body-map-pair
+        class="body-thumb py-5"
+        [selectedMuscles]="workout().muscleGroups"
+        [secondaryMuscles]="workout().secondaryMuscleGroups"
+    />
     <mat-card-content class="flex flex-col gap-2">
         <h2 class="text-base font-semibold">
             <a

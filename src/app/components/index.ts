@@ -1,7 +1,10 @@
 export * from './blog-card/blog-card.component';
 export * from './body-map/body-map.component';
+export * from './body-map-pair/body-map-pair.component';
 export * from './exercise-list/exercise-list.component';
 export * from './exercise-media/exercise-media.component';
+export * from './exercise-thumbnail/exercise-thumbnail.component';
+export * from './legend-swatch/legend-swatch.component';
 export * from './exercises-filter/exercises-filter.component';
 export * from './monthly-earnings/monthly-earnings.component';
 export * from './muscle-chip-list/muscle-chip-list.component';
@@ -13,4 +16,6 @@ export * from './top-projects/top-projects.component';
 export * from './training-goal-picker/training-goal-picker.component';
 export * from './workout-card/workout-card.component';
 export * from './workout-exercise-item/workout-exercise-item.component';
+export * from './workout-exercise-summary/workout-exercise-summary.component';
+export * from './workout-summary/workout-summary.component';
 export * from './yearly-breakup/yearly-breakup.component';

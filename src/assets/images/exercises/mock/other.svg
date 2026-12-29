@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2e8f0"/>
+      <stop offset="1" stop-color="#cbd5e1"/>
+    </linearGradient>
+  </defs>
+  <rect width="160" height="160" fill="url(#bg)"/>
+  <ellipse cx="80" cy="132" rx="54" ry="7" fill="#1e293b" opacity="0.12"/>
+  <circle cx="80" cy="40" r="10" fill="#5d87ff"/>
+  <path d="M80 54 V96 M80 96 L66 126 M80 96 L94 126 M80 62 L58 44 M80 62 L102 44" fill="none" stroke="#5d87ff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="80" y="152" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="700" letter-spacing="2" fill="#1e293b" opacity="0.35">MOCK</text>
+</svg>

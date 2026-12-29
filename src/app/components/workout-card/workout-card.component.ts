@@ -4,11 +4,11 @@ import { RouterLink } from '@angular/router';
 import { MuscleListPipe } from '@app/pipes';
 import { WorkoutListItemResponse } from '@app/types';
 import { MaterialModule } from '@app/material.module';
-import { BodyMapComponent } from '@app/components';
+import { BodyMapPairComponent } from '@app/components';
 
 @Component({
     selector: 'fp-workout-card',
-    imports: [MaterialModule, RouterLink, DatePipe, MuscleListPipe, BodyMapComponent],
+    imports: [MaterialModule, RouterLink, DatePipe, MuscleListPipe, BodyMapPairComponent],
     templateUrl: './workout-card.component.html',
     styleUrl: './workout-card.component.scss',
     host: { class: 'block h-full' },

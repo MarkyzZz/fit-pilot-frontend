@@ -40,6 +40,11 @@ export const routes: Routes = [
                     import('./pages/create-workout/create-workout.component').then((m) => m.CreateWorkoutComponent),
             },
             {
+                path: 'workouts/:id',
+                loadComponent: () =>
+                    import('./pages/workout-detail/workout-detail.component').then((m) => m.WorkoutDetailComponent),
+            },
+            {
                 path: 'extra',
                 loadChildren: () => import('./pages/extra/extra.routes').then((m) => m.ExtraRoutes),
             },

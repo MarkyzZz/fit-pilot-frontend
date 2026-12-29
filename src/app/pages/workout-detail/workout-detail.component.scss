@@ -1,0 +1,15 @@
+:host {
+    display: block;
+}
+
+.summary {
+    @media (min-width: 64rem) {
+        position: sticky;
+        top: 6rem;
+    }
+}
+
+.start-button {
+    min-height: 3rem;
+    font-size: 1rem;
+}

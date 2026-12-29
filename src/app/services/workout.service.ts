@@ -20,7 +20,7 @@ export class WorkoutService {
     public getRecommendations(
         muscleGroups: MuscleGroup[],
         page: number,
-        perPage: number,
+        perPage: PerPage,
     ): Observable<PaginatedResponse<RecommendedExerciseResponse[]>> {
         const params = new HttpParams({
             fromObject: { 'muscle_groups[]': muscleGroups, page, per_page: perPage },
@@ -38,6 +38,10 @@ export class WorkoutService {
         return this.http.get<PaginatedResponse<WorkoutListItemResponse[]>>(`${environment.apiUrl}/api/workouts`, {
             params,
         });
+    }
+
+    public getWorkout(id: number): Observable<ApiResponse<WorkoutResponse>> {
+        return this.http.get<ApiResponse<WorkoutResponse>>(`${environment.apiUrl}/api/workouts/${id}`);
     }
 
     public createWorkout(request: CreateWorkoutRequest): Observable<ApiResponse<WorkoutResponse>> {

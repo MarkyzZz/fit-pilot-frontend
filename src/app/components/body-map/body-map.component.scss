@@ -33,12 +33,12 @@
     }
 
     &--secondary path {
-        fill: color-mix(in srgb, var(--primary-color) 40%, transparent);
+        fill: var(--muscle-secondary-color);
     }
 
     &--selected path,
     &--selected:hover path {
-        fill: var(--primary-color);
+        fill: var(--muscle-primary-color);
         stroke: var(--mat-sys-on-surface);
     }
 }

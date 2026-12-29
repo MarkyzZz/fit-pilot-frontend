@@ -1,0 +1,41 @@
+<dl class="grid grid-cols-3 gap-2 text-center">
+    <div class="stat-tile flex flex-col rounded-md p-2">
+        <dt class="order-2 text-xs">Exercises</dt>
+        <dd class="text-lg font-bold">{{ workout().exercises.length }}</dd>
+    </div>
+    <div class="stat-tile flex flex-col rounded-md p-2">
+        <dt class="order-2 text-xs">Sets</dt>
+        <dd class="text-lg font-bold">{{ workout().exercises | totalSets }}</dd>
+    </div>
+    <div class="stat-tile flex flex-col rounded-md p-2">
+        <dt class="order-2 text-xs">Minutes</dt>
+        <dd class="text-lg font-bold">~{{ workout().exercises | estimatedMinutes }}</dd>
+    </div>
+</dl>
+
+<fp-body-map-pair
+    class="body-stage rounded-md py-4"
+    [selectedMuscles]="workout().muscleGroups"
+    [secondaryMuscles]="workout().secondaryMuscleGroups"
+/>
+<ul class="flex flex-col gap-1 text-sm">
+    @if (workout().muscleGroups.length > 0) {
+        <li class="flex items-center gap-2">
+            <fp-legend-swatch muscleRole="primary" />
+            <span><span class="font-medium">Primary:</span> {{ workout().muscleGroups | muscleList }}</span>
+        </li>
+    }
+    @if (workout().secondaryMuscleGroups.length > 0) {
+        <li class="flex items-center gap-2">
+            <fp-legend-swatch muscleRole="secondary" />
+            <span><span class="font-medium">Secondary:</span> {{ workout().secondaryMuscleGroups | muscleList }}</span>
+        </li>
+    }
+</ul>
+
+@if (workout().notes) {
+    <div class="flex flex-col gap-1 border-t border-border pt-3">
+        <h2 class="text-sm font-semibold">Notes</h2>
+        <p class="text-sm">{{ workout().notes }}</p>
+    </div>
+}

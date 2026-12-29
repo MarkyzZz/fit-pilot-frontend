@@ -4,6 +4,8 @@
     --font-body: "DM Sans", sans-serif;
     --border: var(--mat-sys-outline-variant);
     --primary-color: #5d87ff;
+    --muscle-primary-color: var(--primary-color);
+    --muscle-secondary-color: color-mix(in srgb, var(--primary-color) 40%, transparent);
     --secondary-color: #44b7f7;
     --info-color: #539bff;
     --warning-color: #ffae1f;
