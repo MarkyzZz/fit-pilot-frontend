@@ -46,6 +46,14 @@ export class WorkoutSessionService {
         return this.http.post<ApiResponse<WorkoutSessionSetResponse>>(`${this.baseUrl}/${sessionId}/sets`, request);
     }
 
+    public pause(id: number): Observable<ApiResponse<WorkoutSessionResponse>> {
+        return this.http.post<ApiResponse<WorkoutSessionResponse>>(`${this.baseUrl}/${id}/pause`, {});
+    }
+
+    public resume(id: number): Observable<ApiResponse<WorkoutSessionResponse>> {
+        return this.http.post<ApiResponse<WorkoutSessionResponse>>(`${this.baseUrl}/${id}/resume`, {});
+    }
+
     public finish(id: number): Observable<ApiResponse<WorkoutSessionResponse>> {
         return this.http.post<ApiResponse<WorkoutSessionResponse>>(`${this.baseUrl}/${id}/finish`, {});
     }

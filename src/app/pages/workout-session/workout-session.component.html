@@ -33,8 +33,22 @@
                         <fp-elapsed-timer
                             [startedAt]="session.startedAt"
                             [finishedAt]="session.finishedAt"
+                            [pausedAt]="session.pausedAt"
+                            [pausedSeconds]="session.pausedSeconds"
                         />
                     </span>
+                    @if (isPaused()) {
+                        <span
+                            class="flex items-center gap-1 rounded-full bg-light-primary px-3 py-1 text-xs font-semibold"
+                        >
+                            <i-tabler
+                                name="player-pause-filled"
+                                class="size-3! flex!"
+                                aria-hidden="true"
+                            ></i-tabler>
+                            Paused
+                        </span>
+                    }
                     @if (!isInProgress()) {
                         <span class="rounded-full bg-light-primary px-3 py-1 text-xs font-semibold capitalize">
                             {{ session.status }}
@@ -45,6 +59,29 @@
 
             @if (isInProgress()) {
                 <div class="flex gap-2">
+                    <button
+                        mat-stroked-button
+                        type="button"
+                        [disabled]="isTogglingPause() || isClosing()"
+                        disabledInteractive
+                        (click)="togglePause(session)"
+                    >
+                        @if (isPaused()) {
+                            <i-tabler
+                                name="player-play"
+                                class="size-4! flex!"
+                                aria-hidden="true"
+                            ></i-tabler>
+                            Resume
+                        } @else {
+                            <i-tabler
+                                name="player-pause"
+                                class="size-4! flex!"
+                                aria-hidden="true"
+                            ></i-tabler>
+                            Pause
+                        }
+                    </button>
                     <button
                         mat-stroked-button
                         type="button"

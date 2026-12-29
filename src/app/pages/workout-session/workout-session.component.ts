@@ -40,6 +40,7 @@ export class WorkoutSessionComponent {
 
     public readonly id = input.required({ transform: numberAttribute });
     public readonly isClosing = signal(false);
+    public readonly isTogglingPause = signal(false);
     public readonly addingSetPosition = signal<number | null>(null);
 
     private readonly hasValidId = computed(() => Number.isInteger(this.id()) && this.id() > 0);
@@ -53,6 +54,7 @@ export class WorkoutSessionComponent {
         this.sessionResource.hasValue() ? this.sessionResource.value().data : undefined,
     );
     public readonly isInProgress = computed(() => this.session()?.status === WorkoutSessionStatus.InProgress);
+    public readonly isPaused = computed(() => this.isInProgress() && this.session()?.pausedAt !== null);
     public readonly allSets = computed(() => this.session()?.exercises.flatMap((item) => item.sets) ?? []);
     public readonly completedSetCount = computed(() => this.allSets().filter((set) => set.completedAt !== null).length);
     public readonly progressPercent = computed(() =>
@@ -105,6 +107,25 @@ export class WorkoutSessionComponent {
                 },
                 error: () => this.snackBar.open('Could not add a set. Please try again.', 'Close', { duration: 6000 }),
             });
+    }
+
+    public togglePause(session: WorkoutSessionResponse): void {
+        const request = session.pausedAt
+            ? this.workoutSessionService.resume(session.id)
+            : this.workoutSessionService.pause(session.id);
+
+        this.isTogglingPause.set(true);
+        request.pipe(finalize(() => this.isTogglingPause.set(false))).subscribe({
+            next: ({ data }) => {
+                if (data) {
+                    this.session.set(data);
+                }
+            },
+            error: () =>
+                this.snackBar.open('Could not update the workout timer. Please try again.', 'Close', {
+                    duration: 6000,
+                }),
+        });
     }
 
     public confirmFinish(session: WorkoutSessionResponse): void {

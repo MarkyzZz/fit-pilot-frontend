@@ -14,14 +14,17 @@ import { ElapsedTimePipe } from '@app/pipes';
 export class ElapsedTimerComponent {
     public readonly startedAt = input.required<string>();
     public readonly finishedAt = input<string | null>(null);
+    public readonly pausedAt = input<string | null>(null);
+    public readonly pausedSeconds = input(0);
 
     private readonly now = signal(Date.now());
 
     public readonly elapsedSeconds = computed(() => {
-        const finishedAt = this.finishedAt();
-        const end = finishedAt ? Date.parse(finishedAt) : this.now();
+        const stoppedAt = this.finishedAt() ?? this.pausedAt();
+        const end = stoppedAt ? Date.parse(stoppedAt) : this.now();
+        const totalSeconds = Math.floor((end - Date.parse(this.startedAt())) / 1000);
 
-        return Math.max(0, Math.floor((end - Date.parse(this.startedAt())) / 1000));
+        return Math.max(0, totalSeconds - this.pausedSeconds());
     });
 
     public constructor() {

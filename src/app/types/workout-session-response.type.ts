@@ -8,6 +8,8 @@ export type WorkoutSessionResponse = {
     status: WorkoutSessionStatus;
     startedAt: string;
     finishedAt: string | null;
+    pausedAt: string | null;
+    pausedSeconds: number;
     exercises: WorkoutSessionExerciseResponse[];
     createdAt: string;
     updatedAt: string;
