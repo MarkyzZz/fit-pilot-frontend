@@ -50,6 +50,13 @@ export const routes: Routes = [
                 canDeactivate: [unsavedChangesGuard],
             },
             {
+                path: 'workout-sessions/:id',
+                loadComponent: () =>
+                    import('@app/pages/workout-session/workout-session.component').then(
+                        (m) => m.WorkoutSessionComponent,
+                    ),
+            },
+            {
                 path: 'extra',
                 loadChildren: () => import('@app/pages/extra/extra.routes').then((m) => m.ExtraRoutes),
             },

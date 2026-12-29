@@ -21,3 +21,6 @@ export * from './workout-exercise-item/workout-exercise-item.component';
 export * from './workout-exercise-summary/workout-exercise-summary.component';
 export * from './workout-summary/workout-summary.component';
 export * from './yearly-breakup/yearly-breakup.component';
+export * from './elapsed-timer/elapsed-timer.component';
+export * from './session-exercise/session-exercise.component';
+export * from './session-set-row/session-set-row.component';
