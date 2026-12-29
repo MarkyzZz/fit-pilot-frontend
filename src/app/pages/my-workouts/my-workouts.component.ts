@@ -12,7 +12,7 @@ import {
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TablerIconComponent } from 'angular-tabler-icons';
-import { WorkoutCardComponent } from '@app/components';
+import { LegendSwatchComponent, WorkoutCardComponent } from '@app/components';
 import { InViewportDirective } from '@app/directives';
 import { PerPage } from '@app/enums';
 import { WorkoutService } from '@app/services';
@@ -21,9 +21,15 @@ import { MaterialModule } from '@app/material.module';
 
 @Component({
     selector: 'fp-my-workouts',
-    imports: [MaterialModule, RouterLink, TablerIconComponent, WorkoutCardComponent, InViewportDirective],
+    imports: [
+        MaterialModule,
+        RouterLink,
+        TablerIconComponent,
+        WorkoutCardComponent,
+        LegendSwatchComponent,
+        InViewportDirective,
+    ],
     templateUrl: './my-workouts.component.html',
-    styleUrl: './my-workouts.component.scss',
 })
 export class MyWorkoutsComponent {
     private readonly workoutService = inject(WorkoutService);

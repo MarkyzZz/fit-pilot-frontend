@@ -4,6 +4,7 @@ export * from './body-map-pair/body-map-pair.component';
 export * from './exercise-list/exercise-list.component';
 export * from './exercise-media/exercise-media.component';
 export * from './exercise-thumbnail/exercise-thumbnail.component';
+export * from './legend-swatch/legend-swatch.component';
 export * from './exercises-filter/exercises-filter.component';
 export * from './monthly-earnings/monthly-earnings.component';
 export * from './muscle-chip-list/muscle-chip-list.component';
