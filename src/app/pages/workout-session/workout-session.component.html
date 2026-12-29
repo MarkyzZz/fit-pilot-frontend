@@ -1,0 +1,201 @@
+@if (session(); as session) {
+    <div class="flex flex-col gap-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+            <div class="flex flex-col gap-1">
+                @if (session.workoutId) {
+                    <a
+                        class="flex items-center gap-1 self-start text-sm text-muted hover:underline"
+                        [routerLink]="['/workouts', session.workoutId]"
+                    >
+                        <i-tabler
+                            name="arrow-left"
+                            class="size-4! flex!"
+                            aria-hidden="true"
+                        ></i-tabler>
+                        Workout
+                    </a>
+                }
+                <h1
+                    #heading
+                    class="text-xl font-semibold outline-none"
+                    tabindex="-1"
+                >
+                    {{ session.name }}
+                </h1>
+                <p class="flex items-center gap-2 text-sm text-muted">
+                    <i-tabler
+                        name="clock"
+                        class="size-4! flex!"
+                        aria-hidden="true"
+                    ></i-tabler>
+                    <span>
+                        <span class="sr-only">Elapsed time</span>
+                        <fp-elapsed-timer
+                            [startedAt]="session.startedAt"
+                            [finishedAt]="session.finishedAt"
+                            [pausedAt]="session.pausedAt"
+                            [pausedSeconds]="session.pausedSeconds"
+                        />
+                    </span>
+                    @if (isPaused()) {
+                        <span
+                            class="flex items-center gap-1 rounded-full bg-light-primary px-3 py-1 text-xs font-semibold"
+                        >
+                            <i-tabler
+                                name="player-pause-filled"
+                                class="size-3! flex!"
+                                aria-hidden="true"
+                            ></i-tabler>
+                            Paused
+                        </span>
+                    }
+                    @if (!isInProgress()) {
+                        <span class="rounded-full bg-light-primary px-3 py-1 text-xs font-semibold capitalize">
+                            {{ session.status }}
+                        </span>
+                    }
+                </p>
+            </div>
+
+            @if (isInProgress()) {
+                <div class="flex gap-2">
+                    <button
+                        mat-stroked-button
+                        type="button"
+                        [disabled]="isTogglingPause() || isClosing()"
+                        disabledInteractive
+                        (click)="togglePause(session)"
+                    >
+                        @if (isPaused()) {
+                            <i-tabler
+                                name="player-play"
+                                class="size-4! flex!"
+                                aria-hidden="true"
+                            ></i-tabler>
+                            Resume
+                        } @else {
+                            <i-tabler
+                                name="player-pause"
+                                class="size-4! flex!"
+                                aria-hidden="true"
+                            ></i-tabler>
+                            Pause
+                        }
+                    </button>
+                    <button
+                        mat-stroked-button
+                        type="button"
+                        class="cancel-button"
+                        [disabled]="isClosing()"
+                        disabledInteractive
+                        (click)="confirmCancel(session)"
+                    >
+                        Cancel
+                    </button>
+                    <button
+                        mat-flat-button
+                        type="button"
+                        [disabled]="isClosing()"
+                        disabledInteractive
+                        (click)="confirmFinish(session)"
+                    >
+                        <i-tabler
+                            name="flag-check"
+                            class="size-4! flex!"
+                            aria-hidden="true"
+                        ></i-tabler>
+                        Finish workout
+                    </button>
+                </div>
+            }
+        </div>
+
+        <div class="flex flex-col gap-2">
+            <p
+                id="session-progress-label"
+                class="text-sm font-semibold"
+            >
+                {{ completedSetCount() }} / {{ allSets().length }} sets done
+            </p>
+            <mat-progress-bar
+                mode="determinate"
+                aria-labelledby="session-progress-label"
+                [value]="progressPercent()"
+            />
+        </div>
+
+        <ol
+            class="flex flex-col gap-4"
+            aria-label="Session exercises"
+        >
+            @for (item of session.exercises; track item.position) {
+                <li>
+                    <fp-session-exercise
+                        [sessionId]="session.id"
+                        [item]="item"
+                        [readOnly]="!isInProgress()"
+                        [isAddingSet]="addingSetPosition() === item.position"
+                        (setSaved)="onSetSaved($event)"
+                        (addSet)="addSet(session, $event)"
+                    />
+                </li>
+            }
+        </ol>
+    </div>
+} @else if (sessionResource.isLoading()) {
+    <div class="flex justify-center py-12">
+        <mat-spinner
+            diameter="40"
+            aria-label="Loading workout session"
+        />
+    </div>
+} @else if (isNotFound()) {
+    <mat-card class="cardWithShadow">
+        <mat-card-content class="flex flex-col items-center gap-3 py-12 text-center">
+            <i-tabler
+                name="barbell-off"
+                class="size-10! flex! text-muted"
+                aria-hidden="true"
+            ></i-tabler>
+            <h1
+                #heading
+                class="text-base font-semibold outline-none"
+                tabindex="-1"
+            >
+                Workout session not found
+            </h1>
+            <p class="text-sm text-muted">The link may be wrong.</p>
+            <a
+                mat-flat-button
+                routerLink="/workouts"
+                class="mt-2"
+            >
+                Back to My workouts
+            </a>
+        </mat-card-content>
+    </mat-card>
+} @else {
+    <mat-card
+        class="cardWithShadow"
+        role="alert"
+    >
+        <mat-card-content class="flex flex-col items-center gap-3 py-12 text-center">
+            <h1
+                #heading
+                class="text-base font-semibold outline-none"
+                tabindex="-1"
+            >
+                Couldn't load the workout session
+            </h1>
+            <p class="text-sm text-muted">Please check your connection and try again.</p>
+            <button
+                mat-flat-button
+                type="button"
+                class="mt-2"
+                (click)="sessionResource.reload()"
+            >
+                Try again
+            </button>
+        </mat-card-content>
+    </mat-card>
+}

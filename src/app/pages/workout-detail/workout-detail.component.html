@@ -57,21 +57,46 @@
                 class="summary col-span-12 flex flex-col gap-4 rounded-md bg-light-primary p-4 lg:order-last lg:col-span-4 lg:self-start"
                 aria-label="Workout summary"
             >
-                <button
-                    mat-flat-button
-                    type="button"
-                    class="start-button w-full"
-                    disabled
-                    disabledInteractive
-                    matTooltip="Coming soon"
-                >
-                    <i-tabler
-                        name="player-play-filled"
-                        class="size-5! flex!"
-                        aria-hidden="true"
-                    ></i-tabler>
-                    Start workout
-                </button>
+                @if (activeSession(); as activeSession) {
+                    <a
+                        mat-flat-button
+                        class="start-button w-full"
+                        [routerLink]="['/workout-sessions', activeSession.id]"
+                    >
+                        <i-tabler
+                            name="player-play-filled"
+                            class="size-5! flex!"
+                            aria-hidden="true"
+                        ></i-tabler>
+                        @if (activeSession.workoutId === workout.id) {
+                            Continue workout
+                        } @else {
+                            Continue current workout
+                        }
+                    </a>
+                    @if (activeSession.workoutId !== workout.id) {
+                        <p class="text-sm text-muted">
+                            "{{ activeSession.name }}" is in progress. Finish or cancel it before starting another
+                            workout.
+                        </p>
+                    }
+                } @else {
+                    <button
+                        mat-flat-button
+                        type="button"
+                        class="start-button w-full"
+                        [disabled]="isStarting()"
+                        disabledInteractive
+                        (click)="start(workout)"
+                    >
+                        <i-tabler
+                            name="player-play-filled"
+                            class="size-5! flex!"
+                            aria-hidden="true"
+                        ></i-tabler>
+                        Start workout
+                    </button>
+                }
 
                 <fp-workout-summary [workout]="workout" />
             </aside>

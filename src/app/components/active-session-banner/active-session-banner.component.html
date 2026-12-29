@@ -1,0 +1,50 @@
+@if (session(); as session) {
+    @if (isVisible()) {
+        <section
+            class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-md bg-light-primary p-4"
+            aria-labelledby="active-session-banner-title"
+        >
+            <div class="flex min-w-0 items-center gap-3">
+                <i-tabler
+                    name="barbell"
+                    class="size-6! flex! shrink-0"
+                    aria-hidden="true"
+                ></i-tabler>
+                <div class="min-w-0">
+                    <h2
+                        id="active-session-banner-title"
+                        class="text-sm font-semibold"
+                    >
+                        @if (session.pausedAt) {
+                            Workout paused
+                        } @else {
+                            Workout in progress
+                        }
+                    </h2>
+                    <p class="flex items-center gap-2 text-sm">
+                        <span class="truncate">{{ session.name }}</span>
+                        <span aria-hidden="true">·</span>
+                        <span class="sr-only">Elapsed time</span>
+                        <fp-elapsed-timer
+                            [startedAt]="session.startedAt"
+                            [pausedAt]="session.pausedAt"
+                            [pausedSeconds]="session.pausedSeconds"
+                        />
+                    </p>
+                </div>
+            </div>
+
+            <a
+                mat-flat-button
+                [routerLink]="['/workout-sessions', session.id]"
+            >
+                <i-tabler
+                    name="player-play-filled"
+                    class="size-4! flex!"
+                    aria-hidden="true"
+                ></i-tabler>
+                Continue
+            </a>
+        </section>
+    }
+}

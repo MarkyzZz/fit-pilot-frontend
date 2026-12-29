@@ -5,3 +5,5 @@ export * from './estimated-minutes.pipe';
 export * from './exercise-image.pipe';
 export * from './exercise-details.pipe';
 export * from './muscle-label.pipe';
+export * from './elapsed-time.pipe';
+export * from './completed-set-count.pipe';

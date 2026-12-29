@@ -1,0 +1,59 @@
+<th
+    scope="row"
+    class="font-semibold"
+>
+    {{ set().setNumber }}
+</th>
+<td class="text-muted">{{ set().plannedReps ?? '–' }}</td>
+<td>
+    <mat-form-field
+        appearance="outline"
+        subscriptSizing="dynamic"
+        class="set-input"
+    >
+        <input
+            matInput
+            type="number"
+            inputmode="numeric"
+            min="0"
+            max="100"
+            [id]="'set-' + set().id + '-reps'"
+            [attr.aria-label]="exerciseName() + ', set ' + set().setNumber + ', reps'"
+            [formControl]="form.controls.reps"
+            (blur)="saveIfChanged()"
+        />
+        @if (form.controls.reps.invalid) {
+            <mat-error>0–100</mat-error>
+        }
+    </mat-form-field>
+</td>
+<td>
+    <mat-form-field
+        appearance="outline"
+        subscriptSizing="dynamic"
+        class="set-input"
+    >
+        <input
+            matInput
+            type="number"
+            inputmode="decimal"
+            min="0"
+            max="1000"
+            step="0.5"
+            [attr.aria-label]="exerciseName() + ', set ' + set().setNumber + ', weight in kilograms'"
+            [formControl]="form.controls.weight"
+            (blur)="saveIfChanged()"
+        />
+        @if (form.controls.weight.invalid) {
+            <mat-error>0–1000</mat-error>
+        }
+    </mat-form-field>
+</td>
+<td class="text-center">
+    <mat-checkbox
+        [checked]="completed()"
+        [disabled]="readOnly()"
+        [aria-label]="exerciseName() + ', set ' + set().setNumber + ', done'"
+        (change)="toggleCompleted($event)"
+    />
+</td>

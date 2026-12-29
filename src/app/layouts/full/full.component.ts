@@ -23,6 +23,7 @@ import { HeaderComponent } from '@app/layouts/full/header/header.component';
 import { SidebarComponent } from '@app/layouts/full/sidebar/sidebar.component';
 import { AppNavItemComponent } from '@app/layouts/full/sidebar/nav-item/nav-item.component';
 import { navItems } from '@app/layouts/full/sidebar/sidebar-data';
+import { ActiveSessionBannerComponent } from '@app/components';
 
 const MOBILE_VIEW = 'screen and (max-width: 768px)';
 const TABLET_VIEW = 'screen and (min-width: 769px) and (max-width: 1024px)';
@@ -40,6 +41,7 @@ const BELOWMONITOR = 'screen and (max-width: 1023px)';
         NgScrollbarModule,
         TablerIconsModule,
         HeaderComponent,
+        ActiveSessionBannerComponent,
     ],
     templateUrl: './full.component.html',
 
