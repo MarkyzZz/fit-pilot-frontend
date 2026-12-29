@@ -1,0 +1,26 @@
+<div class="relative shrink-0">
+    <fp-exercise-thumbnail
+        class="size-16 sm:size-20"
+        [exercise]="item().exercise"
+    />
+    <span
+        class="position-badge absolute -start-2 -top-2 flex size-6 items-center justify-center rounded-full text-xs font-semibold"
+        aria-hidden="true"
+    >
+        {{ item().position }}
+    </span>
+</div>
+<div class="min-w-0 flex-1">
+    <h3 class="truncate text-sm font-semibold">{{ item().exercise.name }}</h3>
+    <p class="truncate text-xs capitalize text-muted">
+        {{ item().exercise.primaryMuscles.join(', ') }} · {{ item().exercise.equipment }}
+    </p>
+</div>
+<div class="flex shrink-0 flex-col items-end gap-1">
+    <span class="rounded-full bg-light-primary px-3 py-1 text-xs font-semibold">
+        {{ item().sets }} × {{ item().reps }}
+    </span>
+    @if (item().restSeconds; as restSeconds) {
+        <span class="text-xs text-muted">{{ restSeconds | restTime }} rest</span>
+    }
+</div>
