@@ -13,7 +13,7 @@ import { HttpErrorResponse, HttpStatusCode } from '@angular/common/http';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { TablerIconComponent } from 'angular-tabler-icons';
-import { BodyMapPairComponent, WorkoutExerciseSummaryComponent } from '@app/components';
+import { BodyMapPairComponent, LegendSwatchComponent, WorkoutExerciseSummaryComponent } from '@app/components';
 import { MaterialModule } from '@app/material.module';
 import { EstimatedMinutesPipe, MuscleListPipe, TotalSetsPipe } from '@app/pipes';
 import { WorkoutService } from '@app/services';
@@ -26,6 +26,7 @@ import { WorkoutService } from '@app/services';
         DatePipe,
         TablerIconComponent,
         BodyMapPairComponent,
+        LegendSwatchComponent,
         WorkoutExerciseSummaryComponent,
         MuscleListPipe,
         TotalSetsPipe,
@@ -40,8 +41,10 @@ export class WorkoutDetailComponent {
 
     public readonly id = input.required({ transform: numberAttribute });
 
+    private readonly hasValidId = computed(() => Number.isInteger(this.id()) && this.id() > 0);
+
     public readonly workoutResource = rxResource({
-        params: () => ({ id: this.id() }),
+        params: () => (this.hasValidId() ? { id: this.id() } : undefined),
         stream: ({ params }) => this.workoutService.getWorkout(params.id),
     });
 
@@ -52,8 +55,9 @@ export class WorkoutDetailComponent {
         const error = this.workoutResource.error();
 
         return (
-            error instanceof HttpErrorResponse &&
-            (error.status === HttpStatusCode.NotFound || error.status === HttpStatusCode.Forbidden)
+            !this.hasValidId() ||
+            (error instanceof HttpErrorResponse &&
+                (error.status === HttpStatusCode.NotFound || error.status === HttpStatusCode.Forbidden))
         );
     });
 

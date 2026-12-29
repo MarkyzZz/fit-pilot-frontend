@@ -25,6 +25,9 @@
             <button
                 mat-stroked-button
                 type="button"
+                disabled
+                disabledInteractive
+                matTooltip="Coming soon"
             >
                 <i-tabler
                     name="pencil"
@@ -36,30 +39,17 @@
         </div>
 
         <div class="grid grid-cols-12 gap-6">
-            <mat-card class="cardWithShadow col-span-12 lg:col-span-8">
-                <mat-card-content class="flex flex-col gap-3">
-                    <h2 class="text-base font-semibold">Exercises</h2>
-                    <ol
-                        class="flex flex-col gap-3"
-                        aria-label="Workout exercises"
-                    >
-                        @for (item of workout.exercises; track item.id) {
-                            <li>
-                                <fp-workout-exercise-summary [item]="item" />
-                            </li>
-                        }
-                    </ol>
-                </mat-card-content>
-            </mat-card>
-
             <aside
-                class="summary order-first col-span-12 flex flex-col gap-4 rounded-md bg-light-primary p-4 lg:order-none lg:col-span-4 lg:self-start"
+                class="summary col-span-12 flex flex-col gap-4 rounded-md bg-light-primary p-4 lg:order-last lg:col-span-4 lg:self-start"
                 aria-label="Workout summary"
             >
                 <button
                     mat-flat-button
                     type="button"
                     class="start-button w-full"
+                    disabled
+                    disabledInteractive
+                    matTooltip="Coming soon"
                 >
                     <i-tabler
                         name="player-play-filled"
@@ -90,20 +80,21 @@
                     [secondaryMuscles]="workout.secondaryMuscleGroups"
                 />
                 <ul class="flex flex-col gap-1 text-sm">
-                    <li class="flex items-center gap-2">
-                        <span
-                            class="legend-swatch legend-swatch--primary"
-                            aria-hidden="true"
-                        ></span>
-                        <span class="sr-only">Primary:</span> {{ workout.muscleGroups | muscleList }}
-                    </li>
+                    @if (workout.muscleGroups.length > 0) {
+                        <li class="flex items-center gap-2">
+                            <fp-legend-swatch muscleRole="primary" />
+                            <span
+                                ><span class="font-medium">Primary:</span> {{ workout.muscleGroups | muscleList }}</span
+                            >
+                        </li>
+                    }
                     @if (workout.secondaryMuscleGroups.length > 0) {
                         <li class="flex items-center gap-2">
+                            <fp-legend-swatch muscleRole="secondary" />
                             <span
-                                class="legend-swatch legend-swatch--secondary"
-                                aria-hidden="true"
-                            ></span>
-                            <span class="sr-only">Secondary:</span> {{ workout.secondaryMuscleGroups | muscleList }}
+                                ><span class="font-medium">Secondary:</span>
+                                {{ workout.secondaryMuscleGroups | muscleList }}</span
+                            >
                         </li>
                     }
                 </ul>
@@ -115,6 +106,22 @@
                     </div>
                 }
             </aside>
+
+            <mat-card class="cardWithShadow col-span-12 lg:col-span-8">
+                <mat-card-content class="flex flex-col gap-3">
+                    <h2 class="text-base font-semibold">Exercises</h2>
+                    <ol
+                        class="flex flex-col gap-3"
+                        aria-label="Workout exercises"
+                    >
+                        @for (item of workout.exercises; track item.id) {
+                            <li>
+                                <fp-workout-exercise-summary [item]="item" />
+                            </li>
+                        }
+                    </ol>
+                </mat-card-content>
+            </mat-card>
         </div>
     </div>
 } @else if (workoutResource.isLoading()) {
@@ -148,7 +155,7 @@
             >
         </mat-card-content>
     </mat-card>
-} @else if (workoutResource.error()) {
+} @else {
     <mat-card
         class="cardWithShadow"
         role="alert"
