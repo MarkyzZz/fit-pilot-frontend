@@ -2,6 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '@environments/environment';
+import { PerPage } from '@app/enums';
 import {
     ApiResponse,
     CreateWorkoutRequest,
@@ -31,7 +32,7 @@ export class WorkoutService {
         );
     }
 
-    public getWorkouts(page: number, perPage: number): Observable<PaginatedResponse<WorkoutListItemResponse[]>> {
+    public getWorkouts(page: number, perPage: PerPage): Observable<PaginatedResponse<WorkoutListItemResponse[]>> {
         const params = new HttpParams({ fromObject: { page, per_page: perPage } });
 
         return this.http.get<PaginatedResponse<WorkoutListItemResponse[]>>(`${environment.apiUrl}/api/workouts`, {
